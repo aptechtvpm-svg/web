@@ -167,7 +167,7 @@
 
   function initialize() {
     try {
-      renderer = createRenderer();
+      renderer = matchMedia('(hover: none), (pointer: coarse)').matches ? null : createRenderer();
     } catch {
       renderer = null;
     }
