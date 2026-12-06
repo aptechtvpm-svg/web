@@ -3,6 +3,9 @@
   if (!section) return;
   const frame = section.querySelector('iframe');
   const viewport = section.querySelector('.portal-section__viewport');
+  const sunCue = section.querySelector('.portal-section__sun-cue');
+  const touchScreen = matchMedia('(hover: none), (pointer: coarse)');
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   const origin = location.origin;
   let animationFrame = 0;
   let contentHeight = 0;
@@ -10,6 +13,7 @@
   let scale = 1;
   let anchorPending = '';
   let lastPosition;
+  let afterSun;
 
   function queueAnchor() {
     const hash = location.hash;
@@ -51,16 +55,26 @@
     }
     const bounds = section.getBoundingClientRect();
     const active = bounds.top <= 1 && bounds.bottom >= viewportHeight - 1;
+    const inView = bounds.top < viewportHeight && bounds.bottom > 0;
+    const logicalHeight = viewportHeight / scale;
+    const top = Math.max(0, Math.min(contentHeight - logicalHeight, -bounds.top / scale));
+    const child = inView ? frame.contentDocument : null;
+    const nextSection = touchScreen.matches && child?.getElementById('ai-media');
+    afterSun = nextSection ? nextSection.getBoundingClientRect().top + frame.contentWindow.scrollY : null;
+    // Let the homepage scroll natively over the sun on touchscreens. The iframe
+    // still follows the scroll position and receives input again in the stories.
+    const nativeSunScroll = touchScreen.matches && inView && top < (afterSun ?? logicalHeight);
+    section.toggleAttribute('data-native-sun-scroll', nativeSunScroll);
+    if (sunCue) sunCue.hidden = !nativeSunScroll || !active || afterSun === null || top >= logicalHeight * .7;
+
     document.body.toggleAttribute('data-portal-active', active);
-    const assembly = active ? frame.contentDocument?.getElementById('solar-installation') : null;
+    const assembly = active ? child?.getElementById('solar-installation') : null;
     const assemblyTop = assembly && frame.contentWindow
       ? assembly.getBoundingClientRect().top + frame.contentWindow.scrollY
       : Infinity;
-    const logicalHeight = viewportHeight / scale;
     document.body.toggleAttribute('data-portal-assembly-nav',
       active && -bounds.top / scale >= assemblyTop - logicalHeight * .18);
     if (!frame.contentWindow || bounds.top > viewportHeight || bounds.bottom < 0) return;
-    const top = Math.max(0, Math.min(contentHeight - logicalHeight, -bounds.top / scale));
     if (top === lastPosition) return;
     lastPosition = top;
     frame.contentWindow.postMessage({ type: 'portal:position', top }, origin);
@@ -94,6 +108,12 @@
     lastPosition = undefined;
     schedule();
   });
+  sunCue?.addEventListener('click', () => {
+    if (afterSun === null) return;
+    const sectionTop = scrollY + section.getBoundingClientRect().top;
+    window.scrollTo({ top: sectionTop + afterSun * scale, behavior: reducedMotion.matches ? 'auto' : 'smooth' });
+  });
+  touchScreen.addEventListener?.('change', schedule);
   window.addEventListener('hashchange', queueAnchor);
   document.addEventListener('click', event => {
     if (event.target.closest('a[href="#contact"]') && location.hash === '#contact') queueAnchor();
