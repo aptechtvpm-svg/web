@@ -19,13 +19,16 @@
   }
   for (const story of stories) {
     const button = story.querySelector('button');
-    story.addEventListener('pointerenter', () => show(story, true));
-    story.addEventListener('pointerleave', () => {
-      if (!story.hasAttribute('data-feedback-open') && !story.contains(document.activeElement)) show(story, false);
-    });
+    const hoverEnabled = !story.closest('[data-story-flow]');
+    if (hoverEnabled) {
+      story.addEventListener('pointerenter', () => show(story, true));
+      story.addEventListener('pointerleave', () => {
+        if (!story.hasAttribute('data-feedback-open') && !story.contains(document.activeElement)) show(story, false);
+      });
+    }
     button.addEventListener('focus', () => show(story, true));
     button.addEventListener('blur', () => {
-      if (!story.hasAttribute('data-feedback-open') && !story.matches(':hover')) show(story, false);
+      if (!story.hasAttribute('data-feedback-open') && (!hoverEnabled || !story.matches(':hover'))) show(story, false);
     });
     button.addEventListener('click', () => {
       const open = !story.hasAttribute('data-feedback-open');
