@@ -30,6 +30,32 @@
   background: #000;
   transform-origin: top left;
 }
+
+.portal-section[data-native-sun-scroll] .portal-section__frame {
+  pointer-events: none;
+}
+
+.portal-section__sun-cue {
+  position: absolute;
+  left: 50%;
+  bottom: calc(24px + env(safe-area-inset-bottom, 0px));
+  transform: translateX(-50%);
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  padding: 10px 16px;
+  border: 1px solid rgb(255 255 255 / 45%);
+  border-radius: 999px;
+  background: rgb(0 0 0 / 75%);
+  color: #fff;
+  font: 500 14px/1.4 system-ui, sans-serif;
+  white-space: nowrap;
+}
+
+.portal-section__sun-cue[hidden] {
+  display: none;
+}
+
 body[data-portal-active]:not([data-portal-assembly-nav]) .solar-header {
   visibility: hidden;
 }
