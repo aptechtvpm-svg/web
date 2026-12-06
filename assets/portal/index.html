@@ -15,14 +15,34 @@
   display: inline-block;
   will-change: transform;
 }
-</style><style>html{scrollbar-width:none}html::-webkit-scrollbar{display:none}.w-webflow-badge{display:none!important}</style><link rel="stylesheet" href="../../css/fonts.css?v=display-1"><link rel="stylesheet" href="./embed-fixes.css?v=display-1"><link rel="stylesheet" href="./appointment.css?v=whatsapp-cta-3"><link rel="stylesheet" href="./living-sun.css?v=1"><link rel="stylesheet" href="./customer-stories.css?v=display-1"/><link rel="stylesheet" href="./solar-assembly.css?v=1"></head><body><div class="w-embed"><style>
+</style><style>html{scrollbar-width:none}html::-webkit-scrollbar{display:none}.w-webflow-badge{display:none!important}</style><link rel="stylesheet" href="../../css/fonts.css?v=display-1"><link rel="stylesheet" href="./embed-fixes.css?v=display-1"><link rel="stylesheet" href="./appointment.css?v=whatsapp-cta-3"><link rel="stylesheet" href="./living-sun.css?v=1"><link rel="stylesheet" href="./customer-stories.css?v=display-1"/><link rel="stylesheet" href="./solar-assembly.css?v=1"><style>.section-hero[hidden]{display:none!important}</style></head><body><div class="w-embed"><style>
   html { font-size: calc(0.5178571428571425rem + 0.5357142857142859vw); }
   @media screen and (max-width:2560px) { html { font-size: calc(0.5178571428571428rem + 0.5357142857142857vw); } }
   @media screen and (max-width:1440px) { html { font-size: calc(0.8125rem + 0.20833333333333331vw); } }
   @media screen and (max-width:960px) { html { font-size: 1rem; } }
   @media screen and (max-width:479px) { html { font-size: calc(0.6239539748953975rem + 1.6736401673640167vw); } }
   @media screen and (max-width:240px) { html { font-size: calc(0.7494769874476988rem + 0.8368200836820083vw); } }
-</style></div><section data-w-id="c33b5ebd-987e-bd91-4eb1-a110cc527210" class="section-hero"><div data-w-id="c33b5ebd-987e-bd91-4eb1-a110cc527211" class="w-layout-blockcontainer container-hero w-container"><div class="hero_portal-wrapper"><div class="hero_heading-wrapper"><h1 class="aptech-hero-heading">A brighter future.<br/>Powered by Aptech.</h1></div><div class="hero_spline-scene sun-scene" data-w-id="c33b5ebd-987e-bd91-4eb1-a110cc527213" role="img" aria-label="A glowing sun in deep space, approaching its bright core as you scroll"><img class="sun-scene__image" src="./living-sun.webp?v=media-200-800-1" alt="" width="1122" height="1402" fetchpriority="high"><canvas class="sun-scene__canvas" aria-hidden="true"></canvas><div class="sun-scene__white" aria-hidden="true"></div></div></div><div class="hero_bottom-text-wrapper"><div class="hero_sub-heading-container"><a class="aptech-scroll-hint" href="#ai-media"><span>Scroll to explore</span><span class="aptech-scroll-hint__line" aria-hidden="true"></span></a></div></div></div></section><section id="ai-media" class="section section--ai-images"><div class="ai-img_text-wrapper"><div class="ai-img_text-block"><div class="ai-img_white-shadow"></div><h2 ai-img="1" class="heading-h2">Customer feedback.</h2><h2 ai-img="2" class="heading-h2 position-absolute">Life with Aptech.</h2><h2 ai-img="3" class="heading-h3 position-absolute">Every roof has a story.</h2><h2 ai-img="4" class="heading-h3 position-absolute">Explore the experiences.</h2></div></div><div class="ai-img_art-blank-wrapper"><div class="ai-img_artwork-wrapper"><div class="ai-img_artwork-inner-wrapper"><div class="row-1"><div class="ai-image-wrapper feedback-story" data-feedback-story="01">
+</style></div><template id="desktop-sun-intro"><section data-w-id="c33b5ebd-987e-bd91-4eb1-a110cc527210" class="section-hero"><div data-w-id="c33b5ebd-987e-bd91-4eb1-a110cc527211" class="w-layout-blockcontainer container-hero w-container"><div class="hero_portal-wrapper"><div class="hero_heading-wrapper"><h1 class="aptech-hero-heading">A brighter future.<br/>Powered by Aptech.</h1></div><div class="hero_spline-scene sun-scene" data-w-id="c33b5ebd-987e-bd91-4eb1-a110cc527213" role="img" aria-label="A glowing sun in deep space, approaching its bright core as you scroll"><img class="sun-scene__image" src="./living-sun.webp?v=media-200-800-1" alt="" width="1122" height="1402" fetchpriority="high"><canvas class="sun-scene__canvas" aria-hidden="true"></canvas><div class="sun-scene__white" aria-hidden="true"></div></div></div><div class="hero_bottom-text-wrapper"><div class="hero_sub-heading-container"><a class="aptech-scroll-hint" href="#ai-media"><span>Scroll to explore</span><span class="aptech-scroll-hint__line" aria-hidden="true"></span></a></div></div></div></section></template>
+<script>
+(() => {
+  const template = document.getElementById('desktop-sun-intro');
+  const hero = template.content.firstElementChild;
+  // The embedded portal is wider than the phone, so check the outer viewport.
+  const viewport = window.frameElement ? window.parent : window;
+  const mobile = viewport.matchMedia('(max-width: 767px), (max-width: 1024px) and (pointer: coarse)');
+  function updateSunIntro() {
+    hero.hidden = mobile.matches;
+    if (mobile.matches || hero.isConnected) return;
+    template.before(hero);
+    const script = document.createElement('script');
+    script.src = './living-sun.js?v=3';
+    document.head.append(script);
+  }
+  mobile.addEventListener?.('change', updateSunIntro);
+  updateSunIntro();
+})();
+</script>
+<section id="ai-media" class="section section--ai-images"><div class="ai-img_text-wrapper"><div class="ai-img_text-block"><div class="ai-img_white-shadow"></div><h2 ai-img="1" class="heading-h2">Customer feedback.</h2><h2 ai-img="2" class="heading-h2 position-absolute">Life with Aptech.</h2><h2 ai-img="3" class="heading-h3 position-absolute">Every roof has a story.</h2><h2 ai-img="4" class="heading-h3 position-absolute">Explore the experiences.</h2></div></div><div class="ai-img_art-blank-wrapper"><div class="ai-img_artwork-wrapper"><div class="ai-img_artwork-inner-wrapper"><div class="row-1"><div class="ai-image-wrapper feedback-story" data-feedback-story="01">
 <button class="feedback-story__trigger" type="button" aria-expanded="false" aria-controls="feedback-01" aria-label="Read sample feedback: Homeowners">
 <img src="./feedback/customer-story-01.webp?v=media-200-800-1" loading="lazy" decoding="async" width="800" height="1000" alt="Illustrative image: A couple on their home terrace beside rooftop solar panels" class="ai-image"/>
 <span class="feedback-story__caption">Homeowners<span aria-hidden="true">↗</span></span>
@@ -257,4 +277,4 @@ addEventListener("resize", () => {
   mkArt   = makeMapper(innerWidth * 0.05);    // 5 vw
   mkBlank = makeMapper(innerWidth * 0.025);   // 2.5 vw
 });
-</script><script src="./living-sun.js?v=3"></script><script src="./customer-stories.js?v=3"></script><script src="./appointment.js?v=whatsapp-cta-3"></script><script src="./solar-assembly.js?v=1"></script><script src="./embed-bridge.js?v=5"></script></body></html>
+</script><script src="./customer-stories.js?v=3"></script><script src="./appointment.js?v=whatsapp-cta-3"></script><script src="./solar-assembly.js?v=1"></script><script src="./embed-bridge.js?v=5"></script></body></html>
