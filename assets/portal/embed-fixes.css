@@ -1,0 +1,137 @@
+/* Isolate the exported ticket variants so their text cannot overlap. */
+.section--ai-designer[data-portal-ticket] [ai-desn-wrapper],
+.section--ai-designer[data-portal-ticket] [regen] {
+  display: none !important;
+}
+.section--ai-designer[data-portal-ticket="1"] [ai-desn-wrapper="1"],
+.section--ai-designer[data-portal-ticket="2"] [ai-desn-wrapper="2"],
+.section--ai-designer[data-portal-ticket="3"] [ai-desn-wrapper="3"],
+.section--ai-designer[data-portal-ticket="1"] [regen="1"],
+.section--ai-designer[data-portal-ticket="2"] [regen="2"],
+.section--ai-designer[data-portal-ticket="3"] [regen="2"] {
+  display: flex !important;
+}
+.section--ai-designer[data-portal-ticket]:not([data-portal-ticket="3"]) .ai-design_button-credits {
+  visibility: hidden !important;
+}
+.section--ai-designer[data-portal-ticket="3"] .btn-primary--text {
+  visibility: hidden !important;
+}
+.section--ai-designer[data-portal-ticket="3"] .ai-design_button-credits,
+.section--ai-designer[data-portal-ticket="3"] .ai-design_button-credits * {
+  visibility: visible !important;
+  transform: none !important;
+}
+
+/* Google-style solar search, scoped to the existing designer scene. */
+.section--ai-designer #ai-desn-input.solar-google-search {
+  width: min(860px, 92%);
+  min-height: 86px;
+  margin: 0;
+  padding: 15px 22px 15px 28px;
+  gap: 20px;
+  border: 1px solid #dfe1e5;
+  border-radius: 48px;
+  background: #fff;
+  box-shadow: 0 4px 24px #00000024;
+}
+.solar-google-search__g {
+  flex: none;
+  font: 700 34px/1 Arial, Helvetica, sans-serif;
+  background: conic-gradient(#4285f4 0deg 100deg, #34a853 100deg 160deg, #fbbc05 160deg 220deg, #ea4335 220deg 280deg, #4285f4 280deg);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.section--ai-designer #ai-desn-input-text {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  color: #202124;
+  font: 400 clamp(18px, 2.15vw, 24px)/1.45 Arial, Helvetica, sans-serif;
+  letter-spacing: -.025em;
+  text-align: left;
+}
+.section--ai-designer #ai-desn-input-icon-wrapper {
+  width: 46px;
+  height: 46px;
+  padding: 9px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent !important;
+  color: #4285f4;
+  cursor: pointer;
+}
+.section--ai-designer #ai-desn-input-icon-wrapper:hover { background: #eef3fe !important; }
+.section--ai-designer #ai-desn-input-icon-wrapper:focus-visible { outline: 2px solid #4285f4; outline-offset: 3px; }
+.section--ai-designer #ai-desn-input-icon { width: 27px; height: 27px; }
+@media (max-width: 600px) {
+  .section--ai-designer #ai-desn-input.solar-google-search { gap: 12px; padding: 12px 15px; min-height: 76px; }
+  .solar-google-search__g { font-size: 29px; }
+  .section--ai-designer #ai-desn-input-text { font-size: 17px; }
+}
+/* Start dark; the original scroll animation reveals a plain charcoal circle. */
+.section.section--ai-designer {
+  background-color: #050608;
+  background-image: none;
+}
+.section--ai-designer .container--ai-desn-header {
+  background: transparent;
+}
+.section--ai-designer .ai-desn_grid-background {
+  display: none;
+}
+.section--ai-designer .ai-desn_grid-color {
+  background-color: #202124;
+  background-image: none;
+}
+
+.section--ai-designer .display-heading-4,
+.section--ai-agents-top :is(.display-heading-1, .display-heading-4),
+.section--ar-top :is(.display-heading-1, .display-heading-4) {
+  font-family: var(--aptech-display-font);
+  font-style: normal;
+  font-weight: var(--aptech-display-weight);
+  letter-spacing: var(--aptech-display-tracking);
+  line-height: var(--aptech-display-leading);
+  text-transform: none;
+  text-wrap: balance;
+}
+.section--ai-agents-top .display-heading-1,
+.section--ar-top .display-heading-1 {
+  margin-bottom: clamp(8px, 1vw, 16px);
+  font-size: var(--aptech-display-size);
+}
+.section--ai-designer .display-heading-4,
+.section--ai-agents-top .display-heading-4,
+.section--ar-top .display-heading-4 {
+  font-size: clamp(30px, 5vw, 72px);
+}
+
+/* Approved light-mode mockup, clipped as one rounded scroll-reveal card. */
+.section--ai-designer .solar-search-results-scene {
+  max-width: min(1320px, 96%);
+}
+.section--ai-designer .solar-search-results-card {
+  min-height: 0;
+  max-height: none;
+  aspect-ratio: auto;
+  border: 1px solid #ffffff26;
+  border-radius: 28px;
+  background: #fff;
+  overflow: hidden;
+  box-shadow: 0 24px 72px #00000040;
+}
+.section--ai-designer .solar-search-results-card__content {
+  flex: none;
+  width: 100%;
+  padding: 0;
+  border-radius: inherit;
+  overflow: hidden;
+}
+.solar-search-results-card__image {
+  display: block;
+  width: 100%;
+  height: auto;
+  user-select: none;
+}
