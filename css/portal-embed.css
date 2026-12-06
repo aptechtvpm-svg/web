@@ -66,27 +66,3 @@ body[data-portal-assembly-nav] .solar-nav::before {
   24% { opacity: 1; }
   100% { background-position: -90% 0; opacity: 0; }
 }
-
-.portal-section__fallback {
-  display: grid;
-  min-height: 100svh;
-  place-items: center;
-  color: #fff;
-}
-
-.portal-section[data-portal-static] {
-  min-height: 100vh;
-  min-height: 100svh;
-}
-
-.portal-section[data-portal-static] .portal-section__viewport {
-  position: static;
-  height: auto;
-}
-
-.portal-section[data-portal-static] .portal-section__frame {
-  min-height: 100vh;
-  min-height: 100svh;
-}
-
-.portal-section__frame:not([src]) { display: none; }
