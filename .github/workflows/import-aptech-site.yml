@@ -1,0 +1,32 @@
+name: Import Aptech website
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/import-aptech-site.yml
+
+permissions:
+  contents: write
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract and commit the website
+        shell: bash
+        run: |
+          set -euo pipefail
+          unzip -n -q aptech-website.zip
+          test -f index.html
+          test -f assets/portal/index.html
+          test -f .nojekyll
+          npm run check
+          git rm aptech-website.zip
+          git add .gitignore .nojekyll README.md *.html assets css js package.json package-lock.json server.mjs
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Add the full Aptech Innovations website'
+          git push origin HEAD:main
