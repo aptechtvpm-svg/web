@@ -1,105 +1,101 @@
 (() => {
-  const section = document.getElementById('portal-to-the-future');
-  const frame = section?.querySelector('iframe');
-  if (!frame) return;
-
-  const desktop = matchMedia('(min-width: 1024px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
-  const anchors = { '#portal-to-the-future': '', '#contact': 'contact', '#services': 'work-areas-title' };
+  const section = document.querySelector('#portal-to-the-future');
+  if (!section) return;
+  const frame = section.querySelector('iframe');
   const origin = location.origin;
-  let animated = false;
-  let contentHeight = 0;
-  let anchorPending = null;
-  let raf = 0;
-  let lastPosition = -1;
-  let assemblyTop = Infinity;
+  let animationFrame = 0;
+  let contentHeight = innerHeight;
+  let scale = 1;
+  let anchorPending = '';
 
   function queueAnchor() {
-    anchorPending = Object.hasOwn(anchors, location.hash) ? location.hash : null;
+    const hash = location.hash;
+    anchorPending = ['#portal-to-the-future', '#contact', '#services'].includes(hash) ? hash : '';
     if (anchorPending) frame.loading = 'eager';
     schedule();
   }
 
-  function resize() {
-    if (!animated) return;
-    frame.style.height = innerHeight + 'px';
-    section.style.height = Math.max(innerHeight, contentHeight) + 'px';
-    lastPosition = -1;
+  function resizeFrame() {
+    const width = section.clientWidth;
+    // Keep the reference's desktop composition when the host page is narrower.
+    const canvasWidth = Math.max(1024, width);
+    scale = width / canvasWidth;
+    frame.style.width = canvasWidth + 'px';
+    frame.style.height = innerHeight / scale + 'px';
+    frame.style.transform = 'scale(' + scale + ')';
+    section.style.height = Math.max(innerHeight, contentHeight * scale) + 'px';
     schedule();
   }
 
   function sync() {
-    raf = 0;
-    const bounds = section.getBoundingClientRect();
-    if (anchorPending && contentHeight) {
-      const id = anchors[anchorPending];
-      const target = id && frame.contentDocument?.getElementById(id);
-      if (!id || target) {
-        anchorPending = null;
-        const offset = target ? target.getBoundingClientRect().top + frame.contentWindow.scrollY : 0;
-        window.scrollTo({ top: scrollY + bounds.top + offset, behavior: 'instant' });
-        return;
+    animationFrame = 0;
+    if (anchorPending && section.hasAttribute('data-portal-ready')) {
+      const start = scrollY + section.getBoundingClientRect().top;
+      if (anchorPending === '#portal-to-the-future') {
+        window.scrollTo({ top: start, behavior: 'instant' });
+      } else {
+        const contact = frame.contentDocument?.getElementById(anchorPending === '#services' ? 'work-areas' : 'contact')
+          || (anchorPending === '#services' ? frame.contentDocument?.getElementById('work-areas-title')?.closest('section') : null);
+        if (contact) {
+          const offset = contact.getBoundingClientRect().top + frame.contentWindow.scrollY;
+          window.scrollTo({ top: start + offset * scale, behavior: 'instant' });
+          anchorPending = '';
+        }
       }
     }
-    if (!animated) return;
+    const bounds = section.getBoundingClientRect();
     const active = bounds.top <= 1 && bounds.bottom >= innerHeight - 1;
     document.body.toggleAttribute('data-portal-active', active);
-    document.body.toggleAttribute('data-portal-assembly-nav', active && -bounds.top >= assemblyTop - innerHeight * .18);
-    if (!contentHeight || bounds.top > innerHeight || bounds.bottom < 0) return;
-    const top = Math.max(0, Math.min(contentHeight - innerHeight, -bounds.top));
-    if (top === lastPosition) return;
-    lastPosition = top;
-    frame.contentWindow.postMessage({ type: 'portal:position', top }, origin);
+    const assembly = frame.contentDocument?.getElementById('solar-installation');
+    const viewportHeight = innerHeight / scale;
+    const assemblyTop = assembly && frame.contentWindow
+      ? assembly.getBoundingClientRect().top + frame.contentWindow.scrollY
+      : Infinity;
+    document.body.toggleAttribute('data-portal-assembly-nav',
+      active && -bounds.top / scale >= assemblyTop - viewportHeight * .18);
+    if (!frame.contentWindow || bounds.top > innerHeight || bounds.bottom < 0) return;
+    frame.contentWindow.postMessage({
+      type: 'portal:position',
+      top: Math.max(0, Math.min(contentHeight - innerHeight / scale, -bounds.top / scale)),
+    }, origin);
   }
 
   function schedule() {
-    if (!raf) raf = requestAnimationFrame(sync);
-  }
-
-  function configure() {
-    animated = desktop.matches;
-    contentHeight = 0;
-    assemblyTop = Infinity;
-    lastPosition = -1;
-    frame.style.removeProperty('height');
-    section.style.removeProperty('height');
-    section.toggleAttribute('data-portal-static', !animated);
-    document.body.removeAttribute('data-portal-active');
-    document.body.removeAttribute('data-portal-assembly-nav');
-    window.removeEventListener('scroll', schedule);
-    if (animated) window.addEventListener('scroll', schedule, { passive: true });
-    queueAnchor();
-    const source = new URL(frame.dataset.src, document.baseURI);
-    if (!animated) source.searchParams.set('mode', 'static');
-    frame.src = source.href;
-    resize();
+    if (!animationFrame) animationFrame = requestAnimationFrame(sync);
   }
 
   window.addEventListener('message', event => {
     if (event.source !== frame.contentWindow || event.origin !== origin) return;
     const data = event.data;
-    if (data?.type === 'portal:height' && Number.isFinite(data.height) && Boolean(data.static) === !animated) {
-      const height = Math.ceil(data.height);
-      if (height !== contentHeight) {
-        contentHeight = height;
-        if (animated) resize();
-        else frame.style.height = height + 'px';
-      }
-      if (animated) {
-        const assembly = frame.contentDocument?.getElementById('solar-installation');
-        assemblyTop = assembly ? assembly.getBoundingClientRect().top + frame.contentWindow.scrollY : Infinity;
-      }
+    if (data?.type === 'portal:height' && Number.isFinite(data.height)) {
+      contentHeight = Math.max(innerHeight / scale, data.height);
+      section.style.height = contentHeight * scale + 'px';
+      section.setAttribute('data-portal-ready', '');
       schedule();
-    } else if (animated && data?.type === 'portal:scroll' && Number.isFinite(data.delta)) {
-      anchorPending = null;
-      window.scrollBy({ top: data.delta, behavior: 'instant' });
-    } else if (data?.type === 'portal:seek' && Number.isFinite(data.top) && !anchorPending) {
-      window.scrollTo({ top: scrollY + section.getBoundingClientRect().top + data.top, behavior: 'instant' });
+    }
+    if (data?.type === 'portal:scroll' && Number.isFinite(data.delta)) {
+      anchorPending = '';
+      window.scrollBy({ top: data.delta * (data.logical ? scale : 1), behavior: 'instant' });
+    }
+    if (data?.type === 'portal:seek' && Number.isFinite(data.top)) {
+      if (anchorPending) return;
+      const sectionTop = scrollY + section.getBoundingClientRect().top;
+      window.scrollTo({ top: sectionTop + data.top * scale, behavior: 'instant' });
     }
   });
 
+  frame.addEventListener('load', schedule);
   window.addEventListener('hashchange', queueAnchor);
-  window.addEventListener('resize', resize);
+  document.addEventListener('click', event => {
+    if (event.target.closest('a[href="#contact"]') && location.hash === '#contact') queueAnchor();
+  });
+  for (const eventName of ['wheel', 'touchstart', 'keydown', 'pointerdown']) {
+    window.addEventListener(eventName, () => { anchorPending = ''; }, { passive: true });
+  }
+  window.addEventListener('scroll', schedule, { passive: true });
+  new ResizeObserver(resizeFrame).observe(section);
+  window.addEventListener('resize', resizeFrame);
   window.addEventListener('pageshow', schedule);
-  desktop.addEventListener('change', configure);
-  configure();
+  resizeFrame();
+  queueAnchor();
 })();
