@@ -2,11 +2,14 @@
   const section = document.querySelector('#portal-to-the-future');
   if (!section) return;
   const frame = section.querySelector('iframe');
+  const viewport = section.querySelector('.portal-section__viewport');
   const origin = location.origin;
   let animationFrame = 0;
-  let contentHeight = innerHeight;
+  let contentHeight = 0;
+  let viewportHeight = 0;
   let scale = 1;
   let anchorPending = '';
+  let lastPosition;
 
   function queueAnchor() {
     const hash = location.hash;
@@ -17,13 +20,15 @@
 
   function resizeFrame() {
     const width = section.clientWidth;
+    if (!width || !viewport.clientHeight) return;
     // Keep the reference's desktop composition when the host page is narrower.
     const canvasWidth = Math.max(1024, width);
     scale = width / canvasWidth;
+    viewportHeight = viewport.clientHeight;
     frame.style.width = canvasWidth + 'px';
-    frame.style.height = innerHeight / scale + 'px';
+    frame.style.height = viewportHeight / scale + 'px';
     frame.style.transform = 'scale(' + scale + ')';
-    section.style.height = Math.max(innerHeight, contentHeight * scale) + 'px';
+    section.style.height = Math.max(viewportHeight, contentHeight * scale) + 'px';
     schedule();
   }
 
@@ -33,6 +38,7 @@
       const start = scrollY + section.getBoundingClientRect().top;
       if (anchorPending === '#portal-to-the-future') {
         window.scrollTo({ top: start, behavior: 'instant' });
+        anchorPending = '';
       } else {
         const contact = frame.contentDocument?.getElementById(anchorPending === '#services' ? 'work-areas' : 'contact')
           || (anchorPending === '#services' ? frame.contentDocument?.getElementById('work-areas-title')?.closest('section') : null);
@@ -44,20 +50,20 @@
       }
     }
     const bounds = section.getBoundingClientRect();
-    const active = bounds.top <= 1 && bounds.bottom >= innerHeight - 1;
+    const active = bounds.top <= 1 && bounds.bottom >= viewportHeight - 1;
     document.body.toggleAttribute('data-portal-active', active);
-    const assembly = frame.contentDocument?.getElementById('solar-installation');
-    const viewportHeight = innerHeight / scale;
+    const assembly = active ? frame.contentDocument?.getElementById('solar-installation') : null;
     const assemblyTop = assembly && frame.contentWindow
       ? assembly.getBoundingClientRect().top + frame.contentWindow.scrollY
       : Infinity;
+    const logicalHeight = viewportHeight / scale;
     document.body.toggleAttribute('data-portal-assembly-nav',
-      active && -bounds.top / scale >= assemblyTop - viewportHeight * .18);
-    if (!frame.contentWindow || bounds.top > innerHeight || bounds.bottom < 0) return;
-    frame.contentWindow.postMessage({
-      type: 'portal:position',
-      top: Math.max(0, Math.min(contentHeight - innerHeight / scale, -bounds.top / scale)),
-    }, origin);
+      active && -bounds.top / scale >= assemblyTop - logicalHeight * .18);
+    if (!frame.contentWindow || bounds.top > viewportHeight || bounds.bottom < 0) return;
+    const top = Math.max(0, Math.min(contentHeight - logicalHeight, -bounds.top / scale));
+    if (top === lastPosition) return;
+    lastPosition = top;
+    frame.contentWindow.postMessage({ type: 'portal:position', top }, origin);
   }
 
   function schedule() {
@@ -68,8 +74,8 @@
     if (event.source !== frame.contentWindow || event.origin !== origin) return;
     const data = event.data;
     if (data?.type === 'portal:height' && Number.isFinite(data.height)) {
-      contentHeight = Math.max(innerHeight / scale, data.height);
-      section.style.height = contentHeight * scale + 'px';
+      contentHeight = data.height;
+      section.style.height = Math.max(viewportHeight, contentHeight * scale) + 'px';
       section.setAttribute('data-portal-ready', '');
       schedule();
     }
@@ -84,7 +90,10 @@
     }
   });
 
-  frame.addEventListener('load', schedule);
+  frame.addEventListener('load', () => {
+    lastPosition = undefined;
+    schedule();
+  });
   window.addEventListener('hashchange', queueAnchor);
   document.addEventListener('click', event => {
     if (event.target.closest('a[href="#contact"]') && location.hash === '#contact') queueAnchor();
@@ -93,7 +102,7 @@
     window.addEventListener(eventName, () => { anchorPending = ''; }, { passive: true });
   }
   window.addEventListener('scroll', schedule, { passive: true });
-  new ResizeObserver(resizeFrame).observe(section);
+  new ResizeObserver(resizeFrame).observe(viewport);
   window.addEventListener('resize', resizeFrame);
   window.addEventListener('pageshow', schedule);
   resizeFrame();
