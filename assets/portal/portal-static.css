@@ -1,0 +1,197 @@
+/* The same scenes use document flow on touch and reduced-motion devices.
+   The host sets --portal-screen in pixels for an embedded document. */
+html[data-portal-static] {
+  --portal-screen: 100vh;
+  --portal-gutter: clamp(12px, 4vw, 32px);
+  overflow-x: clip;
+}
+@supports (height: 100svh) {
+  html[data-portal-static] { --portal-screen: 100svh; }
+}
+html[data-portal-static] body {
+  display: block;
+  min-height: 0;
+  margin: 0;
+  background: #000;
+}
+[data-portal-static] body > section:is(.section, .section-hero, .solar-assembly) {
+  box-sizing: border-box;
+  min-height: var(--portal-screen);
+  height: auto;
+  margin: 0;
+}
+[data-portal-static] .container-hero {
+  position: relative;
+  height: var(--portal-screen);
+  padding-bottom: max(20px, env(safe-area-inset-bottom));
+}
+[data-portal-static] .hero_heading-wrapper {
+  padding: max(22px, env(safe-area-inset-top)) var(--portal-gutter) 0;
+}
+[data-portal-static] .aptech-hero-heading {
+  max-width: 100%;
+  font-size: clamp(26px, 6.1vw, 72px);
+}
+[data-portal-static] .sun-scene__image {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  object-fit: cover;
+  transform: none;
+}
+[data-portal-static] :is(.sun-scene__canvas, .sun-scene__white) { display: none; }
+
+[data-portal-static] #ai-media {
+  display: grid;
+  place-content: center stretch;
+  padding: clamp(24px, 7vw, 72px) var(--portal-gutter);
+  background: #fff;
+}
+[data-portal-static] :is(.ai-img_text-wrapper, .ai-img_art-blank-wrapper, .ai-img_artwork-wrapper) {
+  position: relative;
+  height: auto;
+  margin: 0;
+  padding: 0;
+  overflow: visible;
+  will-change: auto;
+}
+[data-portal-static] .ai-img_text-block { margin: 0 auto; padding: 0 0 24px; }
+[data-portal-static] .ai-img_text-block :is([ai-img="3"], [ai-img="4"]) { position: static; }
+[data-portal-static] .ai-img_text-block [ai-img="2"] { position: static; }
+[data-portal-static] .ai-img_text-block :is(.heading-h2, .heading-h3) {
+  margin: 0;
+  font-size: clamp(20px, 6vw, 42px);
+}
+[data-portal-static] .ai-img_text-block .heading-h3 { font-size: clamp(13px, 3.5vw, 20px); }
+[data-portal-static] :is(.ai-img_white-shadow, .ai-img_blank-wrapper, .black-section-fade--ai-imgs) { display: none; }
+[data-portal-static] .ai-img_artwork-inner-wrapper {
+  width: min(100%, 820px);
+  margin: auto;
+  display: grid;
+  gap: clamp(8px, 2vw, 18px);
+}
+[data-portal-static] #ai-media :is(.row-1, .row-2) {
+  display: grid;
+  gap: clamp(8px, 2vw, 18px);
+  height: auto;
+  margin: auto;
+}
+[data-portal-static] #ai-media .row-1 { width: 100%; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+[data-portal-static] #ai-media .row-2 { width: 67%; max-width: none; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+[data-portal-static] .feedback-story { width: auto; min-width: 0; }
+[data-portal-static] .feedback-story__caption {
+  padding: 14px 4px 4px;
+  overflow-wrap: anywhere;
+  font-size: clamp(9px, 2.6vw, 14px);
+}
+[data-portal-static] .feedback-card { width: min(15rem, 75vw); }
+[data-portal-static] .row-2 > .feedback-story:first-child .feedback-card {
+  left: 0;
+  transform: none;
+}
+[data-portal-static] .row-2 > .feedback-story:last-child .feedback-card {
+  left: auto;
+  right: 0;
+  transform: none;
+}
+
+[data-portal-static] .section.section--ai-designer {
+  padding: clamp(24px, 7vw, 64px) var(--portal-gutter);
+  justify-content: center;
+}
+[data-portal-static] :is(.container.container--ai-desn-header, .ai-desn-container) {
+  position: relative;
+  width: 100%;
+  height: auto;
+  min-height: 0;
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 0;
+}
+[data-portal-static] .ai-desn_grid-color { display: none; }
+[data-portal-static] .section--ai-designer .ai-agent_top-wrapper { gap: 10px; }
+[data-portal-static] .section--ai-designer #ai-desn-input.solar-google-search { width: min(100%, 580px); }
+[data-portal-static] .section--ai-designer #ai-desn-input-text { overflow-wrap: anywhere; }
+[data-portal-static] .section--ai-designer .solar-search-results-scene { margin-top: clamp(16px, 4vw, 42px); }
+[data-portal-static] .section--ai-designer .solar-search-results-card { width: 100%; border-radius: clamp(12px, 3vw, 28px); }
+
+[data-portal-static] .section.section--listen-intro { padding: 0 var(--portal-gutter); align-items: center; }
+[data-portal-static] .container.container--listen-intro {
+  position: relative;
+  padding: 0;
+  width: 100%;
+  max-width: 44rem;
+  margin: 0 auto;
+}
+[data-portal-static] .listen_sliding-glass-wrapper { justify-content: space-evenly; gap: 0; }
+[data-portal-static] .section--listen-intro .listen_sliding-glass-row { width: calc(100% - 2 * var(--portal-gutter)); }
+[data-portal-static] .solar-product-card { width: clamp(70px, 27vw, 220px); height: auto; aspect-ratio: 1; }
+[data-portal-static] .solar-product-card img { transform: none; filter: none; }
+[data-portal-static] .solar-intro-copy { padding: 18px 0; }
+[data-portal-static] .solar-intro-copy h2 { font-size: clamp(19px, 4.5vw, 40px); }
+
+[data-portal-static] .work-areas__panel { min-height: var(--portal-screen); border-radius: 0; }
+[data-portal-static] .work-areas__layout { max-width: 1160px; margin: auto; }
+[data-portal-static] .work-area { min-width: 0; overflow-wrap: anywhere; }
+[data-portal-static] .work-areas[data-motion-ready] :is(.work-areas__title-line > span, .work-areas__intro p, .work-areas__cases, .work-area) {
+  opacity: 1;
+  translate: none;
+  scale: 1;
+  transition: none;
+}
+
+[data-portal-static] .section.section--ai-agents-top,
+[data-portal-static] .section.section--ar-top {
+  display: grid;
+  place-items: center;
+  min-height: 0;
+  padding: clamp(20px, 7vw, 64px) var(--portal-gutter) 0;
+  background: #000;
+}
+[data-portal-static] :is(.section--ai-agents-top, .section--ar-top) :is(.display-heading-1, .display-heading-4) {
+  height: auto;
+  margin: 0;
+  font-size: clamp(23px, 5.4vw, 58px);
+}
+[data-portal-static] .section.aptech-contact { min-height: var(--portal-screen); }
+[data-portal-static] .solar-chat-stage {
+  position: relative;
+  min-height: calc(var(--portal-screen) - 88px);
+  height: auto;
+  width: min(700px, calc(100% - 2 * var(--portal-gutter)));
+  padding: clamp(12px, 3vw, 32px) 0;
+}
+[data-portal-static] .solar-chat-app { height: auto; min-height: 0; }
+[data-portal-static] .solar-chat-layout { grid-template-columns: minmax(0, 1fr); height: auto; }
+[data-portal-static] :is(.solar-chat-sidebar, .solar-chat-rail) { display: none; }
+[data-portal-static] .solar-chat-header { min-height: 54px; padding: 8px 12px; }
+[data-portal-static] .solar-chat-history { padding: 35px 10px 12px; overflow: visible; }
+[data-portal-static] .solar-chat-track { gap: 7px; will-change: auto; }
+[data-portal-static] .solar-chat-bubble { padding: 7px 9px 4px; }
+[data-portal-static] .solar-chat-composer { min-height: 0; padding: 8px 10px; }
+[data-portal-static] .solar-whatsapp-cta { transition: none; }
+[data-portal-static] .solar-whatsapp-cta__label { padding-left: 16px; white-space: normal; font-size: clamp(14px, 4.9vw, 20px); }
+
+[data-portal-static] #solar-installation { min-height: 0; }
+[data-portal-static] .solar-assembly__stage {
+  position: relative;
+  height: auto;
+  min-height: max(250px, calc(var(--portal-screen) - 110px));
+  align-content: center;
+  gap: 14px;
+  padding: 0 var(--portal-gutter) 20px;
+}
+[data-portal-static] .solar-assembly__visual { width: min(100%, 920px); }
+[data-portal-static] .solar-assembly__layer { transform: none; }
+[data-portal-static] .solar-assembly__caption { position: static; }
+
+@media (max-width: 600px) {
+  [data-portal-static] .work-areas__layout { padding: 18px var(--portal-gutter); gap: 16px; }
+  [data-portal-static] .work-areas__intro p { font-size: 18px; }
+  [data-portal-static] .work-areas__cases { margin-top: 14px; min-height: 44px; font-size: 17px; }
+  [data-portal-static] .work-area { min-height: 156px; padding: 15px; }
+  [data-portal-static] .work-area__number { font-size: 17px; }
+  [data-portal-static] .work-area__copy h3 { font-size: clamp(23px, 6.4vw, 34px); }
+  [data-portal-static] .work-area__copy p { font-size: 15px; }
+}
