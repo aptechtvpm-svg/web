@@ -32,7 +32,7 @@
  timeline.addEventListener('input',updateTimeline);updateTimeline();
  const supportButtons=[...page.querySelectorAll('[data-support]')];
  const supportCopy={question:['Ask about using your system, monitoring or the equipment installed at your home.','Hi Aptech, I have a question about my solar system.'],alert:['Tell us the inverter model and the alert you are seeing. We’ll discuss the next step.','Hi Aptech, I’m seeing an alert on my solar system and would like some guidance.'],maintenance:['Discuss cleaning, inspection and the care appropriate for the equipment at your home.','Hi Aptech, I’d like to discuss maintenance for my solar system.']};
- supportButtons.forEach(button=>button.addEventListener('click',()=>{select(supportButtons,button);const [copy,message]=supportCopy[button.dataset.support];page.querySelector('#support-description').textContent=copy;page.querySelector('#support-link').href='https://wa.me/919447324542?text='+encodeURIComponent(message);}));
+ supportButtons.forEach(button=>button.addEventListener('click',()=>{select(supportButtons,button);const [copy,message]=supportCopy[button.dataset.support];page.querySelector('#support-description').textContent=copy;page.querySelector('#support-link').href='https://wa.me/918086800899?text='+encodeURIComponent(message);}));
  const indexTrack = page.querySelector('.svc-index__track');
  const mainHeader = document.querySelector('.solar-header');
  const indexLens = indexTrack.querySelector('.svc-index__lens');

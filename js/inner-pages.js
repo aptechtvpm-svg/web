@@ -78,7 +78,7 @@
       summary.append(row);
     }
     const text = `Hi Aptech, I’d like to request a solar site visit.\n\n${rows.map(([key, value]) => `${key}: ${value}`).join('\n')}\n\nPlease contact me to confirm availability and the appointment.`;
-    send.href = `https://wa.me/919447324542?text=${encodeURIComponent(text)}`;
+    send.href = `https://wa.me/918086800899?text=${encodeURIComponent(text)}`;
     status.textContent = '';
     setStep(true);
     review.focus({ preventScroll: true });
