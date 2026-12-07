@@ -2,12 +2,14 @@
 .solar-home-mobile-brand { display: none; }
 
 @media (max-width: 600px) {
-  html:has(.solar-loader[open]) { overflow: visible; }
-  .solar-loader[open], .solar-hero .solar-stage { display: none; }
+  .solar-hero .solar-stage { display: none; }
   .solar-hero[data-scroll-video] { min-height: 0; }
 
   .solar-mobile-hero {
     display: block;
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
     box-sizing: border-box;
     min-height: 100vh;
     min-height: 100svh;
@@ -16,10 +18,74 @@
       max(24px, env(safe-area-inset-right))
       max(40svh, 215px)
       max(24px, env(safe-area-inset-left));
-    background:
-      linear-gradient(180deg, #000 0%, transparent 57%),
-      #000 url("../assets/images/aptech-mobile-hero.webp") center 63% / cover no-repeat;
+    background: #000 url("../assets/images/aptech-mobile-hero.webp") center 63% / cover no-repeat;
     color: #fff;
+  }
+
+  .solar-mobile-hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(180deg, #000 0%, transparent 57%);
+    pointer-events: none;
+  }
+
+  .solar-mobile-hero__installation {
+    display: none;
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    container-type: size;
+    pointer-events: none;
+  }
+
+  .solar-mobile-hero__scene {
+    position: absolute;
+    top: 63%;
+    left: 50%;
+    width: max(100%, calc(100cqh * 941 / 1672));
+    aspect-ratio: 941 / 1672;
+    transform: translate(-50%, -63%);
+  }
+
+  .solar-mobile-hero__roof,
+  .solar-mobile-hero__panels {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  .solar-mobile-hero__panels {
+    background: url("../assets/images/aptech-mobile-hero.webp") center / 100% 100% no-repeat;
+    /* Trace the roof array in the approved artwork so its landing matches the still. */
+    clip-path: polygon(15.4% 69.2%, 57.7% 59%, 100% 55.8%, 100% 62.2%, 72% 75.5%, 39.4% 72.7%, 15.4% 70.4%);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .solar-mobile-hero[data-installing] .solar-mobile-hero__installation {
+      display: block;
+      animation: solar-roof-plate 1.48s linear both;
+    }
+
+    .solar-mobile-hero[data-installing] .solar-mobile-hero__panels {
+      animation: solar-panel-landing 1.22s cubic-bezier(.33, .05, .23, 1) both;
+    }
+
+    html:has(.solar-loader[open]) .solar-mobile-hero[data-installing] :is(.solar-mobile-hero__installation, .solar-mobile-hero__panels) {
+      animation-play-state: paused;
+    }
+  }
+
+  @keyframes solar-panel-landing {
+    from { transform: translateY(-68%); }
+    to { transform: translateY(0); }
+  }
+
+  @keyframes solar-roof-plate {
+    0%, 84% { opacity: 1; }
+    100% { opacity: 0; }
   }
 
   .solar-mobile-hero__copy {
