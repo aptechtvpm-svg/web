@@ -1,0 +1,218 @@
+.portal-phone {
+  --ink: #f5f5f7;
+  --muted: #a1a1a6;
+  --line: #ffffff21;
+  --lime: #bdf65b;
+  --blue: #72dbee;
+  font-family: "SF Pro Text", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-synthesis: none;
+  display: none;
+  color: var(--ink);
+  background: #000;
+  min-width: 0;
+}
+.portal-phone img { display: block; max-width: 100%; }
+.portal-phone *, .portal-phone *::before, .portal-phone *::after { box-sizing: border-box; }
+
+html[data-portal-layout="phone"] .portal-section__viewport { display: none; }
+html[data-portal-layout="phone"] .portal-phone { display: block; }
+
+@media (max-width: 600px) {
+  html:not([data-portal-layout]) .portal-section__viewport { display: none; }
+  html:not([data-portal-layout]) .portal-phone { display: block; }
+}
+.portal-phone a { color: inherit; text-decoration: none; }
+.portal-phone a:focus-visible, .portal-phone summary:focus-visible { outline: 2px solid var(--blue); outline-offset: 4px; }
+.portal-phone summary { cursor: pointer; list-style: none; }
+.portal-phone summary::-webkit-details-marker { display: none; }
+.portal-phone p, .portal-phone h1, .portal-phone h2, .portal-phone h3, .portal-phone figure, .portal-phone ol, .portal-phone ul { margin: 0; }
+.portal-phone section { padding: clamp(44px, 13vw, 66px) clamp(16px, 5vw, 28px); scroll-margin-top: 88px; }
+.portal-phone .kicker {
+  margin-bottom: 14px; color: var(--blue);
+  font-size: 10px; font-weight: 650; letter-spacing: .145em; text-transform: uppercase;
+}
+.portal-phone h2 {
+  font-family: "SF Pro Display", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-weight: 600; letter-spacing: -.063em; line-height: .97; text-wrap: balance;
+}
+.portal-phone h2 { font-size: clamp(34px, 11.9vw, 57px); }
+.portal-phone .title-gradient {
+  color: #bfed99;
+  background-image: linear-gradient(100deg, #72dfee 4%, #a9ecc2 50%, #c8f66f 95%);
+  -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+}
+.portal-phone .lead { color: var(--muted); margin-top: 17px; font-size: 15px; line-height: 1.56; }
+.portal-phone .stories { padding-top: clamp(48px, 12vw, 76px); padding-bottom: 54px; }
+.portal-phone .stories .hero-copy { text-align: center; margin: 0 auto 32px; }
+.portal-phone .stories .hero-copy h2 { font-size: clamp(44px, 14vw, 75px); }
+.portal-phone .stories .hero-copy h2 > span { display: block; }
+.portal-phone .stories .hero-copy .lead { max-width: 29ch; margin-inline: auto; }
+.portal-phone .story-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; align-items: start; }
+.portal-phone .story { min-width: 0; overflow: hidden; border-radius: 12px; background: #101011; }
+.portal-phone .story summary { display: block; position: relative; min-height: 44px; aspect-ratio: 4 / 5; }
+.portal-phone .story img, .portal-phone .story-art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.portal-phone .story-art {
+  background: url("../assets/portal/mobile-feedback.webp") var(--story-x) var(--story-y) / 300% 600% no-repeat;
+}
+.portal-phone .feature-stories > .story:first-child { grid-column: 1 / -1; border-radius: 17px; }
+.portal-phone .feature-stories > .story:first-child summary { aspect-ratio: 1.28; }
+.portal-phone .feature-stories > .story:first-child img { object-position: 50% 38%; }
+.portal-phone .feature-stories > .story:last-child { grid-column: 1 / -1; }
+.portal-phone .feature-stories > .story:last-child summary { aspect-ratio: 2.03; }
+.portal-phone .feature-stories > .story:last-child img { object-position: 50% 47%; }
+.portal-phone .story summary::after {
+  content: ""; position: absolute; inset: 46% 0 0;
+  background: linear-gradient(transparent, #000d);
+}
+.portal-phone .story-title {
+  position: absolute; inset: auto 11px 10px; z-index: 1;
+  display: flex; align-items: center; justify-content: space-between; gap: 6px;
+  font-size: 13px; font-weight: 590; line-height: 1.15;
+}
+.portal-phone .feature-stories > .story:first-child .story-title { inset-inline: 16px; bottom: 14px; font-size: 17px; }
+.portal-phone .story-title i {
+  display: grid; place-items: center; flex: none; width: 25px; height: 25px;
+  border-radius: 50%; background: #0008; border: 1px solid #ffffff60;
+  color: var(--ink); font-size: 14px; font-style: normal;
+}
+.portal-phone .story[open] .story-title i { background: var(--ink); color: #111; }
+.portal-phone .story blockquote { margin: 0; padding: 13px 13px 7px; font-size: 14px; line-height: 1.5; }
+.portal-phone .story small { display: block; padding: 0 13px 13px; font-size: 11px; color: var(--muted); }
+.portal-phone .story-more { margin-top: 14px; }
+.portal-phone .story-more > summary, .portal-phone .disclosure > summary {
+  display: flex; justify-content: space-between; align-items: center; gap: 12px;
+  min-height: 48px; padding: 10px 2px; border-bottom: 1px solid var(--line);
+  color: #e0e0e3; font-size: 13px; font-weight: 500;
+}
+.portal-phone .story-more .story-grid { margin-top: 12px; }
+.portal-phone .disclosure > summary::after, .portal-phone .story-more > summary::after { content: "+"; color: var(--lime); font-size: 19px; }
+.portal-phone .disclosure[open] > summary::after, .portal-phone .story-more[open] > summary::after { content: "−"; }
+.portal-phone .discovery { padding: 0 0 54px; }
+.portal-phone .discovery-card { display: grid; position: relative; isolation: isolate; min-height: clamp(310px, 105vw, 500px); overflow: hidden; }
+.portal-phone .discovery-card > img { grid-area: 1 / 1; width: 100%; height: 100%; object-fit: cover; object-position: 54% center; }
+.portal-phone .discovery-card::after {
+  content: ""; grid-area: 1 / 1; z-index: 1;
+  background: linear-gradient(to bottom, #000 0%, #0000 19%, #0001 45%, #000b 73%, #000 98%);
+  pointer-events: none;
+}
+.portal-phone .discovery-copy { grid-area: 1 / 1; align-self: end; z-index: 2; padding: 34px 22px 22px; text-align: center; }
+.portal-phone .discovery h2 { font-size: clamp(40px, 14.3vw, 69px); text-shadow: 0 7px 20px #0008; }
+.portal-phone .discovery .disclosure { margin: 0 22px; }
+.portal-phone .pill-link {
+  display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+  min-height: 44px; margin-top: 16px; padding: 10px 17px; border-radius: 99px;
+  background: #f5f5f7; color: #070707; font-size: 13px; font-weight: 650;
+}
+.portal-phone .profile-preview { width: 100%; height: auto; margin-top: 12px; border-radius: 12px; }
+.portal-phone .power { padding-top: 49px; background: #080808; }
+.portal-phone .power .lead { max-width: 36ch; margin-bottom: 24px; }
+.portal-phone .hardware { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; list-style: none; padding: 0; }
+.portal-phone .hardware li {
+  min-width: 0; padding: 4px 10px 13px; border: 1px solid #1d2022; border-radius: 12px;
+  background: radial-gradient(ellipse at 50% 34%, #18222b 0%, #0f1113 70%);
+  color: #ebebee; text-align: center; font-size: 12px; line-height: 1.24; font-weight: 550;
+}
+.portal-phone .hardware img { width: 100%; height: 93px; object-fit: contain; margin-bottom: 2px; }
+.portal-phone .hardware li:first-child, .portal-phone .hardware li:last-child {
+  grid-column: 1 / -1; min-height: 138px; padding: 9px 15px;
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+  align-items: center; gap: 8px; text-align: left; font-size: 15px;
+  background: radial-gradient(ellipse at 70% 48%, #1a2a3a 0%, #0e1013 70%);
+}
+.portal-phone .hardware li:first-child img, .portal-phone .hardware li:last-child img { grid-column: 2; grid-row: 1; height: 120px; margin: 0; }
+.portal-phone .hardware li:first-child span, .portal-phone .hardware li:last-child span { grid-column: 1; grid-row: 1; }
+.portal-phone .services { padding-top: 59px; padding-bottom: 60px; border-top: 1px solid #151515; }
+.portal-phone .services .lead { margin-bottom: 24px; }
+.portal-phone .service-list { list-style: none; padding: 0; border-top: 1px solid var(--line); }
+.portal-phone .service-card {
+  display: grid; grid-template-columns: 31px minmax(0, 1fr); align-items: baseline; gap: 3px 12px;
+  padding: 15px 0; border-bottom: 1px solid var(--line);
+}
+.portal-phone .service-card .number { align-self: baseline; font-size: 10px; color: var(--lime); font-variant-numeric: tabular-nums; }
+.portal-phone .service-card h3 { font-size: 16px; font-weight: 590; letter-spacing: -.025em; line-height: 1.24; }
+.portal-phone .service-card p { grid-column: 2; color: var(--muted); font-size: 14px; line-height: 1.5; }
+.portal-phone .text-link { display: inline-flex; align-items: center; gap: 9px; min-height: 44px; font-size: 13px; font-weight: 650; margin-top: 12px; }
+.portal-phone .text-link span { color: var(--lime); }
+.portal-phone .contact { background: linear-gradient(150deg, #151d13 -18%, #080a08 58%, #050505); border-top: 1px solid #282f23; }
+.portal-phone .contact h2 { margin-bottom: 25px; }
+.portal-phone .conversation { padding: 15px; background: #111411; border: 1px solid #303530; border-radius: 18px; }
+.portal-phone .conversation-head { display: flex; align-items: center; gap: 10px; padding-bottom: 11px; border-bottom: 1px solid var(--line); }
+.portal-phone .conversation-head img { width: 35px; height: 35px; padding: 6px; border: 1px solid #333c34; border-radius: 9px; background: #080a08; }
+.portal-phone .conversation-head strong { display: block; font-size: 14px; font-weight: 650; }
+.portal-phone .conversation-head small { color: var(--muted); font-size: 11px; }
+.portal-phone .conversation .chat-label { margin: 11px 0; color: var(--muted); font-size: 11px; text-align: center; }
+.portal-phone .bubble-list { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 7px; }
+.portal-phone .bubble {
+  align-self: flex-start; max-width: 90%; padding: 8px 10px; border-radius: 11px 11px 11px 3px;
+  background: #242824; font-size: 13px; line-height: 1.42;
+}
+.portal-phone .bubble.is-customer { align-self: flex-end; border-radius: 11px 11px 3px 11px; background: #2b4023; color: #eff8e7; }
+.portal-phone .bubble small { display: block; margin-top: 4px; font-size: 9px; opacity: .75; }
+.portal-phone .bubble strong { color: var(--lime); }
+.portal-phone .conversation .disclosure { margin-top: 8px; }
+.portal-phone .conversation .disclosure > summary { border: 0; }
+.portal-phone .conversation .disclosure .bubble-list { margin-top: 8px; }
+.portal-phone .contact-actions { display: grid; gap: 7px; margin-top: 13px; text-align: center; }
+.portal-phone .contact-actions .pill-link { margin: 0; min-height: 48px; background: var(--lime); }
+.portal-phone .contact-actions .secondary { background: none; border: 1px solid var(--line); color: var(--ink); }
+.portal-phone .rooftop { padding-top: 58px; padding-bottom: 52px; text-align: center; }
+.portal-phone .roof-preview { min-width: 0; margin: 19px 0 0; padding: 0; border: 0; }
+.portal-phone .roof-stage {
+  position: relative;
+  width: calc(100% + 24px);
+  margin-inline: -12px;
+  aspect-ratio: 3 / 2;
+  background: radial-gradient(ellipse at 53% 54%, #1f303b, #0b1117 55%, #000 75%);
+}
+.portal-phone .roof-stage img { width: 100%; height: 100%; object-fit: contain; }
+.portal-phone .roof-layers, .portal-phone .roof-steps { display: none; }
+
+@supports selector(:has(*)) {
+  .portal-phone .roof-steps {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 5px;
+    margin-top: 8px;
+  }
+  .portal-phone .roof-steps label { display: grid; min-width: 0; cursor: pointer; }
+  .portal-phone .roof-steps label span {
+    display: grid;
+    place-items: center;
+    min-height: 44px;
+    padding: 5px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    color: #d6d6d9;
+    font-size: 12px;
+    line-height: 1.2;
+  }
+  .portal-phone .roof-steps input:checked + span { color: #10170b; background: var(--lime); }
+  .portal-phone .roof-steps input:focus-visible + span { outline: 2px solid var(--blue); outline-offset: 3px; }
+  .portal-phone .roof-preview:has(:checked:is([value="structure"], [value="fitting"])) .roof-stage img { visibility: hidden; }
+  .portal-phone .roof-preview:has(:checked:is([value="structure"], [value="fitting"])) .roof-layers {
+    display: block;
+    position: absolute;
+    inset: 0;
+  }
+  .portal-phone .roof-layer {
+    position: absolute;
+    inset: 0;
+    background: url("../assets/portal/mobile-solar-assembly.webp") var(--layer-x) center / 500% 100% no-repeat;
+  }
+  .portal-phone .roof-preview:has([value="structure"]:checked) .roof-layer--panels { display: none; }
+}
+
+@media (min-width: 560px) {
+  .portal-phone section { max-width: 760px; margin-inline: auto; }
+  .portal-phone .feature-stories > .story:first-child,
+  .portal-phone .feature-stories > .story:last-child { grid-column: auto; }
+  .portal-phone .feature-stories > .story summary { aspect-ratio: 4 / 3; }
+  .portal-phone .service-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 20px; }
+  .portal-phone .contact-actions { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
