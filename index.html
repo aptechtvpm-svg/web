@@ -50,8 +50,9 @@
 
 	
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<script src="./js/home-entry.js?v=mobile-load-2"></script>
-<link rel="preload" as="image" href="./assets/videos/hero/solar-poster.jpg" fetchpriority="high" />
+<script src="./js/home-entry.js?v=hero-ready-1"></script>
+<link rel="preload" as="image" href="./assets/videos/hero/solar-poster.jpg" media="(width > 600px)" fetchpriority="high" />
+<link rel="preload" as="image" href="./assets/images/aptech-mobile-hero.webp" media="(max-width: 600px)" fetchpriority="high" />
 <link rel="preload" as="image" href="./assets/images/satellite-solar-cells.webp" id="solar-card-texture" />
 
 	
@@ -241,7 +242,7 @@
 <link rel="stylesheet" href="./css/portal-embed.css?v=mobile-scroll-2" />
 <link rel="stylesheet" href="./css/aptech-footer.css?v=lockup-1" />
 <link rel="stylesheet" href="./css/whatsapp.css?v=1">
-<link rel="stylesheet" href="./css/mobile-hero.css?v=1">
+<link rel="stylesheet" href="./css/mobile-hero.css?v=roof-install-1">
   <noscript>
     <style>
       html:has(.solar-loader[open]) { overflow: auto; }
@@ -253,7 +254,7 @@
     </style>
   </noscript>
 </head>
-<body class="page-overview page-overview-macbook-pro-liquid-retina-xdr-display" data-component-list="FocusManager DeepLink AutoARQL">
+<body class="page-overview page-overview-macbook-pro-liquid-retina-xdr-display" data-component-list="FocusManager DeepLink">
   <dialog class="solar-loader" open aria-label="Loading Aptech Solar">
     <canvas class="solar-loader__canvas" aria-hidden="true"></canvas>
     <button class="solar-loader__progress-button" type="button" aria-label="Brighten the light ring" aria-pressed="false">
@@ -262,7 +263,6 @@
     <div class="solar-loader__readout">
       <p id="solar-loading-status" role="status" tabindex="-1" autofocus>Loading Aptech Solar</p>
       <progress class="visuallyhidden" aria-label="Loading progress" value="0" max="100"></progress>
-      <button class="solar-loader__retry" type="button" hidden>Retry loading</button>
     </div>
   </dialog>
 	<main id="main" class="main" role="main" data-page-type="overview">
@@ -275,10 +275,7 @@
         </picture>
         <video width="1280" height="720" preload="none" muted playsinline
           data-desktop-src="./assets/videos/hero/solar-scroll.mp4?v=desktop-quality-1"
-          aria-label="The sun and a rooftop solar installation">
-          <source src="./assets/videos/hero/solar-scroll-hevc.mp4?v=media-200-800-1" type='video/mp4; codecs="hvc1"'>
-          <source src="./assets/videos/hero/solar-scroll-optimized.mp4?v=media-200-800-1" type="video/mp4" data-fallback>
-        </video>
+          aria-label="The sun and a rooftop solar installation"></video>
         <svg class="solar-wordmark" viewBox="0 0 659 159" aria-hidden="true" focusable="false">
           <use href="./assets/images/aptech-innovations-lockup.svg#lockup"/>
         </svg>
@@ -292,6 +289,13 @@
         </a>
       </div>
       <div class="solar-mobile-hero">
+        <div class="solar-mobile-hero__installation" aria-hidden="true">
+          <div class="solar-mobile-hero__scene">
+            <img class="solar-mobile-hero__roof" data-src="./assets/images/aptech-mobile-hero-roof.webp"
+              width="941" height="1672" alt="">
+            <div class="solar-mobile-hero__panels"></div>
+          </div>
+        </div>
         <div class="solar-mobile-hero__copy">
           <h1>Sunlight.<br>Made yours.</h1>
           <p>Rooftop solar, designed for life in Kerala.</p>
@@ -300,29 +304,7 @@
       </div>
       <span class="solar-hero-end" id="solar-next" aria-hidden="true"></span>
     </section>
-    <script>
-      (() => {
-        if (matchMedia('(max-width: 600px)').matches) {
-          document.querySelector('.solar-loader')?.remove();
-        }
-        const hero = document.getElementById('home');
-        const video = hero.querySelector('video');
-        const fallback = video.querySelector('source[data-fallback]');
-
-        video.addEventListener('error', () => {
-          if (fallback.src === (video.currentSrc || video.src)) return;
-          hero.removeAttribute('data-frame-ready');
-          video.src = fallback.src;
-        }, { once: true });
-
-        // Choose the source before the loader requests the first frame.
-        if (matchMedia('(min-width: 768px) and (any-pointer: fine)').matches &&
-            !navigator.connection?.saveData) {
-          video.src = video.dataset.desktopSrc;
-        }
-      })();
-    </script>
-    <script src="./js/solar-loader.js?v=mobile-load-2" async onerror="document.querySelector('.solar-loader')?.remove()"></script>
+    <script src="./js/solar-loader.js?v=hero-ready-1" async onerror="document.querySelector('.solar-loader')?.remove()"></script>
     <header class="solar-header" inert>
       <nav class="solar-nav" aria-label="Main navigation">
         <div class="solar-nav-track">
@@ -446,19 +428,6 @@
 			<div class="viewport-content">
 				<header class="section-header row">
 					<h2 class="section-header-headline typography-section-header-headline" data-staggered-item>Explore Aptech Solar.</h2>
-					<div class="section-header-cta-list-wrapper">
-						<ul class="section-header-cta-list typography-section-header-link column">
-							<li class="section-header-cta-item section-header-cta-item-view-in-your-space" data-staggered-item>
-								<span class="ar-link typography-tout-reduced section-header-cta-link"><a class="icon icon-arkit icon-after" rel="ar"
-                             href="https://www.apple.com/105/media/us/macbook-pro/liquid-retina-xdr-display/2026/2a290130-49ff-4459-984d-1feeda3d24cb/ar/macbook-pro-14-in-silver-variant.usdz" data-analytics-title="view macbook pro in your space" data-analytics-click="prop3:view macbook pro in your space" aria-label="View in your space, MacBook Pro"
-                                  data-analytics-intrapage-link
-                              >
-                            <img />
-                            <span>View in your space</span></a>
-								</span>
-							</li>
-						</ul>
-					</div>
 				</header>
 			</div>
 			<div class="product-viewer-wrapper">
@@ -1150,7 +1119,7 @@
 
 
 <script src="./js/solar-navigation.js?v=4"></script>
-<script src="./js/site.js?v=mobile-hero-1"></script>
+<script src="./js/site.js?v=hero-ready-1"></script>
 <script src="./js/portal-embed.js?v=mobile-scroll-2" defer></script>
 </body>
 </html>
