@@ -5,6 +5,7 @@
   const viewport = section.querySelector('.portal-section__viewport');
   const sunCue = section.querySelector('.portal-section__sun-cue');
   const touchScreen = matchMedia('(hover: none), (pointer: coarse)');
+  const mobile = matchMedia('(max-width: 767px), (max-width: 1024px) and (pointer: coarse)');
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   const origin = location.origin;
   let animationFrame = 0;
@@ -31,7 +32,10 @@
     viewportHeight = viewport.clientHeight;
     frame.style.width = canvasWidth + 'px';
     frame.style.height = viewportHeight / scale + 'px';
-    frame.style.transform = 'scale(' + scale + ')';
+    // Layout zoom keeps the same child viewport without a transformed iframe layer.
+    const useLayoutZoom = mobile.matches && CSS.supports('zoom', '.5');
+    frame.style.zoom = useLayoutZoom ? scale : '';
+    frame.style.transform = useLayoutZoom ? 'none' : 'scale(' + scale + ')';
     section.style.height = Math.max(viewportHeight, contentHeight * scale) + 'px';
     schedule();
   }
@@ -114,6 +118,7 @@
     window.scrollTo({ top: sectionTop + afterSun * scale, behavior: reducedMotion.matches ? 'auto' : 'smooth' });
   });
   touchScreen.addEventListener?.('change', schedule);
+  mobile.addEventListener?.('change', resizeFrame);
   window.addEventListener('hashchange', queueAnchor);
   document.addEventListener('click', event => {
     if (event.target.closest('a[href="#contact"]') && location.hash === '#contact') queueAnchor();
