@@ -18,6 +18,7 @@
   }
   if (window.parent === window) return;
   const origin = location.origin;
+  const mobile = document.documentElement.hasAttribute('data-mobile-portal');
   const appointment = document.getElementById('aptech-appointment');
   let touchY = null;
   let touchFrame = 0;
@@ -30,6 +31,13 @@
 
   function reportHeight() {
     send('portal:height', { height: Math.ceil(document.body.offsetHeight) });
+  }
+
+  function flushTouch() {
+    cancelAnimationFrame(touchFrame);
+    touchFrame = 0;
+    if (touchDelta) send('portal:scroll', { delta: touchDelta, logical: true });
+    touchDelta = 0;
   }
 
   window.addEventListener('message', event => {
@@ -71,18 +79,18 @@
     const y = event.touches[0].clientY;
     touchDelta += touchY - y;
     touchY = y;
-    if (!touchFrame) {
-      touchFrame = requestAnimationFrame(() => {
-        send('portal:scroll', { delta: touchDelta, logical: true });
-        touchDelta = 0;
-        touchFrame = 0;
-      });
-    }
+    if (!touchFrame) touchFrame = requestAnimationFrame(flushTouch);
   }, { passive: false });
 
-  function endTouch() { touchY = null; }
-  window.addEventListener('touchend', endTouch, { passive: true });
-  window.addEventListener('touchcancel', endTouch, { passive: true });
+  window.addEventListener('touchend', () => {
+    touchY = null;
+    flushTouch();
+  }, { passive: true });
+  window.addEventListener('touchcancel', () => {
+    touchY = null;
+    touchDelta = 0;
+    flushTouch();
+  }, { passive: true });
 
   window.addEventListener('keydown', event => {
     if (appointment?.open || event.target.closest('input, textarea, select, button, [contenteditable="true"]') || event.metaKey || event.ctrlKey || event.altKey) return;
@@ -97,13 +105,40 @@
     }
   });
 
-  // Keep keyboard focus and internal anchor navigation in sync with the host page.
-  window.addEventListener('scroll', () => {
+  function seekToChildScroll() {
     if (Math.abs(scrollY - targetScroll) > 2) {
       targetScroll = scrollY;
       send('portal:seek', { top: scrollY });
     }
-  }, { passive: true });
+  }
+
+  if (mobile) {
+    // Only intentional navigation can move the host on phones. A child scroll
+    // caused by toolbar or layout changes must not feed back into the host.
+    function seekToAnchor(hash) {
+      const target = document.getElementById(hash.slice(1));
+      if (target) send('portal:seek', { top: scrollY + target.getBoundingClientRect().top });
+    }
+    window.addEventListener('hashchange', () => seekToAnchor(location.hash));
+    document.addEventListener('click', event => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      const link = event.target.closest('a[href^="#"]');
+      const hash = link?.hash;
+      if (!hash || !document.getElementById(hash.slice(1))) return;
+      // The host owns the scroll offset, so skip Webflow's smooth scroll in the frame.
+      event.preventDefault();
+      event.stopPropagation();
+      if (hash !== location.hash) history.pushState(null, '', hash);
+      seekToAnchor(hash);
+    }, { capture: true });
+    document.addEventListener('focusin', event => {
+      if (!appointment?.open && event.target.matches(':focus-visible')) {
+        requestAnimationFrame(seekToChildScroll);
+      }
+    });
+  } else {
+    window.addEventListener('scroll', seekToChildScroll, { passive: true });
+  }
 
   document.addEventListener('click', event => {
     const link = event.target.closest('a[href^="http"]');
