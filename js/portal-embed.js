@@ -11,6 +11,7 @@
   let animationFrame = 0;
   let contentHeight = 0;
   let viewportHeight = 0;
+  let viewportWidth = 0;
   let scale = 1;
   let anchorPending = '';
   let lastPosition;
@@ -25,11 +26,13 @@
 
   function resizeFrame() {
     const width = section.clientWidth;
-    if (!width || !viewport.clientHeight) return;
+    const height = viewport.clientHeight;
+    if (!width || !height) return;
     // Keep the reference's desktop composition when the host page is narrower.
     const canvasWidth = Math.max(1024, width);
     scale = width / canvasWidth;
-    viewportHeight = viewport.clientHeight;
+    viewportWidth = width;
+    viewportHeight = height;
     frame.style.width = canvasWidth + 'px';
     frame.style.height = viewportHeight / scale + 'px';
     // Layout zoom keeps the same child viewport without a transformed iframe layer.
@@ -38,6 +41,11 @@
     frame.style.transform = useLayoutZoom ? 'none' : 'scale(' + scale + ')';
     section.style.height = Math.max(viewportHeight, contentHeight * scale) + 'px';
     schedule();
+  }
+
+  function onResize() {
+    if (section.clientWidth !== viewportWidth || viewport.clientHeight !== viewportHeight) resizeFrame();
+    else schedule();
   }
 
   function sync() {
@@ -92,6 +100,7 @@
     if (event.source !== frame.contentWindow || event.origin !== origin) return;
     const data = event.data;
     if (data?.type === 'portal:height' && Number.isFinite(data.height)) {
+      if (data.height === contentHeight && section.hasAttribute('data-portal-ready')) return;
       contentHeight = data.height;
       section.style.height = Math.max(viewportHeight, contentHeight * scale) + 'px';
       section.setAttribute('data-portal-ready', '');
@@ -127,8 +136,8 @@
     window.addEventListener(eventName, () => { anchorPending = ''; }, { passive: true });
   }
   window.addEventListener('scroll', schedule, { passive: true });
-  new ResizeObserver(resizeFrame).observe(viewport);
-  window.addEventListener('resize', resizeFrame);
+  new ResizeObserver(onResize).observe(viewport);
+  window.addEventListener('resize', onResize);
   window.addEventListener('pageshow', schedule);
   resizeFrame();
   queueAnchor();
