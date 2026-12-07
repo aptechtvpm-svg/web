@@ -241,6 +241,7 @@
 <link rel="stylesheet" href="./css/portal-embed.css?v=mobile-scroll-2" />
 <link rel="stylesheet" href="./css/aptech-footer.css?v=lockup-1" />
 <link rel="stylesheet" href="./css/whatsapp.css?v=1">
+<link rel="stylesheet" href="./css/mobile-hero.css?v=1">
   <noscript>
     <style>
       html:has(.solar-loader[open]) { overflow: auto; }
@@ -265,10 +266,13 @@
     </div>
   </dialog>
 	<main id="main" class="main" role="main" data-page-type="overview">
-    <section class="solar-hero" id="home" aria-labelledby="solar-title" data-scroll-video data-intro>
+    <section class="solar-hero" id="home" aria-label="Aptech Innovations" data-scroll-video data-intro>
       <div class="solar-stage">
-        <img class="solar-hero-poster" src="./assets/videos/hero/solar-poster.jpg"
-          width="1280" height="720" alt="" fetchpriority="high">
+        <picture>
+          <source media="(max-width: 600px)" srcset="./assets/images/aptech-mobile-hero.webp">
+          <img class="solar-hero-poster" src="./assets/videos/hero/solar-poster.jpg"
+            width="1280" height="720" alt="" fetchpriority="high">
+        </picture>
         <video width="1280" height="720" preload="none" muted playsinline
           data-desktop-src="./assets/videos/hero/solar-scroll.mp4?v=desktop-quality-1"
           aria-label="The sun and a rooftop solar installation">
@@ -287,10 +291,20 @@
           </svg>
         </a>
       </div>
+      <div class="solar-mobile-hero">
+        <div class="solar-mobile-hero__copy">
+          <h1>Sunlight.<br>Made yours.</h1>
+          <p>Rooftop solar, designed for life in Kerala.</p>
+          <a class="solar-mobile-hero__booking" href="./booking.html">Book a site visit <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
       <span class="solar-hero-end" id="solar-next" aria-hidden="true"></span>
     </section>
     <script>
       (() => {
+        if (matchMedia('(max-width: 600px)').matches) {
+          document.querySelector('.solar-loader')?.remove();
+        }
         const hero = document.getElementById('home');
         const video = hero.querySelector('video');
         const fallback = video.querySelector('source[data-fallback]');
@@ -308,7 +322,7 @@
         }
       })();
     </script>
-    <script src="./js/solar-loader.js?v=mobile-load-2" async onerror="document.querySelector('.solar-loader').remove()"></script>
+    <script src="./js/solar-loader.js?v=mobile-load-2" async onerror="document.querySelector('.solar-loader')?.remove()"></script>
     <header class="solar-header" inert>
       <nav class="solar-nav" aria-label="Main navigation">
         <div class="solar-nav-track">
@@ -316,6 +330,7 @@
             <li><a class="solar-nav-item solar-logo" href="#home" aria-label="Aptech home">
               <img class="solar-nav-mark" src="./assets/images/aptech-nav-mark.svg" width="28" height="28" alt="">
               <span>Aptech</span>
+              <img class="solar-home-mobile-brand" src="./assets/images/aptech-innovations-lockup.svg" width="659" height="159" alt="">
             </a></li>
             <li><a class="solar-nav-item" href="#home" aria-current="page">
               <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -1135,7 +1150,7 @@
 
 
 <script src="./js/solar-navigation.js?v=4"></script>
-<script src="./js/site.js?v=hero-logo-half-1"></script>
+<script src="./js/site.js?v=mobile-hero-1"></script>
 <script src="./js/portal-embed.js?v=mobile-scroll-2" defer></script>
 </body>
 </html>
