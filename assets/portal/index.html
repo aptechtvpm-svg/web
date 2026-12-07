@@ -65,6 +65,26 @@
 #ai-media[data-story-flow] .feedback-story:hover .ai-image {
   transform: none;
 }
+img[data-full-src]:not([src]) {
+  display: none;
+}
+.mobile-portal-image {
+  background-repeat: no-repeat;
+}
+#ai-media[data-mobile-art-ready] .mobile-portal-image {
+  background-image: url("./mobile-feedback.webp");
+  background-size: 300% 600%;
+}
+.solar-assembly[data-mobile-art-ready] .mobile-portal-image {
+  background-image: url("./mobile-solar-assembly.webp");
+  background-size: 500% 100%;
+}
+.solar-assembly .mobile-portal-image {
+  transform: translate(var(--layer-x, 0), var(--layer-y, 0));
+}
+html[data-mobile-portal] .solar-chat-track {
+  will-change: auto;
+}
 @keyframes story-title-rise {
   from { opacity: 0; transform: translateY(.3em); }
   to { opacity: 1; transform: none; }
@@ -102,109 +122,109 @@
 </script>
 <section id="ai-media" class="section section--ai-images"><div class="ai-img_text-wrapper"><div class="ai-img_text-block"><div class="ai-img_white-shadow"></div><h2 ai-img="1" class="heading-h2">Customer feedback.</h2><h2 ai-img="2" class="heading-h2 position-absolute">Life with Aptech.</h2><h2 ai-img="3" class="heading-h3 position-absolute">Every roof has a story.</h2><h2 ai-img="4" class="heading-h3 position-absolute">Explore the experiences.</h2></div></div><div class="ai-img_art-blank-wrapper"><div class="ai-img_artwork-wrapper"><div class="ai-img_artwork-inner-wrapper"><div class="row-1"><div class="ai-image-wrapper feedback-story" data-feedback-story="01">
 <button class="feedback-story__trigger" type="button" aria-expanded="false" aria-controls="feedback-01" aria-label="Read sample feedback: Homeowners">
-<img src="./feedback/customer-story-01.webp?v=media-200-800-1" loading="lazy" decoding="async" width="800" height="1000" alt="Illustrative image: A couple on their home terrace beside rooftop solar panels" class="ai-image"/>
+<img data-full-src="./feedback/customer-story-01.webp?v=media-200-800-1" loading="lazy" decoding="async" width="800" height="1000" alt="Illustrative image: A couple on their home terrace beside rooftop solar panels" class="ai-image"/><noscript><img src="./feedback/customer-story-01.webp?v=media-200-800-1" loading="lazy" decoding="async" width="800" height="1000" alt="Illustrative image: A couple on their home terrace beside rooftop solar panels" class="ai-image"/></noscript>
 <span class="feedback-story__caption">Homeowners<span aria-hidden="true">↗</span></span>
 </button>
 <div class="feedback-card" id="feedback-01"><span class="feedback-card__label">Sample feedback</span><blockquote>“The team explained each step clearly. We felt comfortable asking questions before deciding on solar.”</blockquote><span class="feedback-card__author">Homeowners</span><small>Illustrative image · sample review</small></div>
 </div><div class="ai-image-wrapper feedback-story" data-feedback-story="02">
 <button class="feedback-story__trigger" type="button" aria-expanded="false" aria-controls="feedback-02" aria-label="Read sample feedback: Home monitoring">
-<img src="./feedback/customer-story-02.webp" loading="lazy" decoding="async" width="800" height="1000" alt="Illustrative image: A woman sharing a solar monitoring screen with her partner" class="ai-image"/>
+<img data-full-src="./feedback/customer-story-02.webp" loading="lazy" decoding="async" width="800" height="1000" alt="Illustrative image: A woman sharing a solar monitoring screen with her partner" class="ai-image"/><noscript><img src="./feedback/customer-story-02.webp" loading="lazy" decoding="async" width="800" height="1000" alt="Illustrative image: A woman sharing a solar monitoring screen with her partner" class="ai-image"/></noscript>
 <span class="feedback-story__caption">Home monitoring<span aria-hidden="true">↗</span></span>
 </button>
 <div class="feedback-card" id="feedback-02"><span class="feedback-card__label">Sample feedback</span><blockquote>“I like being able to open the app and see how our system is doing during the day.”</blockquote><span class="feedback-card__author">Home monitoring</span><small>Illustrative image · sample review</small></div>
 </div></div><div class="row-2"><div class="ai-image-wrapper feedback-story" data-feedback-story="03">
 <button class="feedback-story__trigger" type="button" aria-expanded="false" aria-controls="feedback-03" aria-label="Read sample feedback: Rooftop installation">
-<img src="./feedback/customer-story-03.webp" loading="lazy" decoding="async" width="800" height="1000" alt="Illustrative image: An older homeowner beside a completed rooftop solar array" class="ai-image"/>
+<img data-full-src="./feedback/customer-story-03.webp" loading="lazy" decoding="async" width="800" height="1000" alt="Illustrative image: An older homeowner beside a completed rooftop solar array" class="ai-image"/><noscript><img src="./feedback/customer-story-03.webp" loading="lazy" decoding="async" width="800" height="1000" alt="Illustrative image: An older homeowner beside a completed rooftop solar array" class="ai-image"/></noscript>
 <span class="feedback-story__caption">Rooftop installation<span aria-hidden="true">↗</span></span>
 </button>
 <div class="feedback-card" id="feedback-03"><span class="feedback-card__label">Sample feedback</span><blockquote>“They took time to plan the layout around our terrace. We still have room to use the roof.”</blockquote><span class="feedback-card__author">Rooftop installation</span><small>Illustrative image · sample review</small></div>
 </div><div class="ai-image-wrapper feedback-story" data-feedback-story="04">
 <button class="feedback-story__trigger" type="button" aria-expanded="false" aria-controls="feedback-04" aria-label="Read sample feedback: Family home">
-<img src="./feedback/customer-story-04.webp?v=media-200-800-1" loading="lazy" decoding="async" width="800" height="1000" alt="Illustrative image: A family in the garden of a solar-powered home" class="ai-image"/>
+<img data-full-src="./feedback/customer-story-04.webp?v=media-200-800-1" loading="lazy" decoding="async" width="800" height="1000" alt="Illustrative image: A family in the garden of a solar-powered home" class="ai-image"/><noscript><img src="./feedback/customer-story-04.webp?v=media-200-800-1" loading="lazy" decoding="async" width="800" height="1000" alt="Illustrative image: A family in the garden of a solar-powered home" class="ai-image"/></noscript>
 <span class="feedback-story__caption">Family home<span aria-hidden="true">↗</span></span>
 </button>
 <div class="feedback-card" id="feedback-04"><span class="feedback-card__label">Sample feedback</span><blockquote>“We wanted to make better use of the sunlight on our roof. The whole process felt straightforward.”</blockquote><span class="feedback-card__author">Family home</span><small>Illustrative image · sample review</small></div>
 </div></div><div class="row-1"><div class="ai-image-wrapper feedback-story" data-feedback-story="05">
 <button class="feedback-story__trigger" type="button" aria-expanded="false" aria-controls="feedback-05" aria-label="Read sample feedback: Small business">
-<img src="./feedback/customer-story-05.webp" loading="lazy" decoding="async" width="800" height="1000" alt="Illustrative image: A tailoring workshop owner beside her sewing machine" class="ai-image"/>
+<img data-full-src="./feedback/customer-story-05.webp" loading="lazy" decoding="async" width="800" height="1000" alt="Illustrative image: A tailoring workshop owner beside her sewing machine" class="ai-image"/><noscript><img src="./feedback/customer-story-05.webp" loading="lazy" decoding="async" width="800" height="1000" alt="Illustrative image: A tailoring workshop owner beside her sewing machine" class="ai-image"/></noscript>
 <span class="feedback-story__caption">Small business<span aria-hidden="true">↗</span></span>
 </button>
 <div class="feedback-card" id="feedback-05"><span class="feedback-card__label">Sample feedback</span><blockquote>“They listened to how I use power in my workshop and helped me understand the options.”</blockquote><span class="feedback-card__author">Small business</span><small>Illustrative image · sample review</small></div>
 </div><div class="ai-image-wrapper feedback-story" data-feedback-story="06">
 <button class="feedback-story__trigger" type="button" aria-expanded="false" aria-controls="feedback-06" aria-label="Read sample feedback: System handover">
-<img src="./feedback/customer-story-06.webp" loading="lazy" decoding="async" width="800" height="1000" alt="Illustrative image: Homeowners talking with a solar technician on their terrace" class="ai-image"/>
+<img data-full-src="./feedback/customer-story-06.webp" loading="lazy" decoding="async" width="800" height="1000" alt="Illustrative image: Homeowners talking with a solar technician on their terrace" class="ai-image"/><noscript><img src="./feedback/customer-story-06.webp" loading="lazy" decoding="async" width="800" height="1000" alt="Illustrative image: Homeowners talking with a solar technician on their terrace" class="ai-image"/></noscript>
 <span class="feedback-story__caption">System handover<span aria-hidden="true">↗</span></span>
 </button>
 <div class="feedback-card" id="feedback-06"><span class="feedback-card__label">Sample feedback</span><blockquote>“Before leaving, the technician showed us the controls and answered all our questions.”</blockquote><span class="feedback-card__author">System handover</span><small>Illustrative image · sample review</small></div>
 </div></div><div class="row-2"><div class="ai-image-wrapper feedback-story" data-feedback-story="07">
 <button class="feedback-story__trigger" type="button" aria-expanded="false" aria-controls="feedback-07" aria-label="Read sample feedback: Everyday solar">
-<img src="./feedback/customer-story-07.webp" loading="lazy" decoding="async" width="800" height="1000" alt="Illustrative image: An older woman tending plants beside rooftop solar panels" class="ai-image"/>
+<img data-full-src="./feedback/customer-story-07.webp" loading="lazy" decoding="async" width="800" height="1000" alt="Illustrative image: An older woman tending plants beside rooftop solar panels" class="ai-image"/><noscript><img src="./feedback/customer-story-07.webp" loading="lazy" decoding="async" width="800" height="1000" alt="Illustrative image: An older woman tending plants beside rooftop solar panels" class="ai-image"/></noscript>
 <span class="feedback-story__caption">Everyday solar<span aria-hidden="true">↗</span></span>
 </button>
 <div class="feedback-card" id="feedback-07"><span class="feedback-card__label">Sample feedback</span><blockquote>“I was worried it would be complicated. Once it was explained, using the system felt simple.”</blockquote><span class="feedback-card__author">Everyday solar</span><small>Illustrative image · sample review</small></div>
 </div><div class="ai-image-wrapper feedback-story" data-feedback-story="08">
 <button class="feedback-story__trigger" type="button" aria-expanded="false" aria-controls="feedback-08" aria-label="Read sample feedback: Local business">
-<img src="./feedback/customer-story-08.webp?v=media-200-800-1" loading="lazy" decoding="async" width="800" height="1000" alt="Illustrative image: A small grocery shop owner outside a solar-equipped building" class="ai-image"/>
+<img data-full-src="./feedback/customer-story-08.webp?v=media-200-800-1" loading="lazy" decoding="async" width="800" height="1000" alt="Illustrative image: A small grocery shop owner outside a solar-equipped building" class="ai-image"/><noscript><img src="./feedback/customer-story-08.webp?v=media-200-800-1" loading="lazy" decoding="async" width="800" height="1000" alt="Illustrative image: A small grocery shop owner outside a solar-equipped building" class="ai-image"/></noscript>
 <span class="feedback-story__caption">Local business<span aria-hidden="true">↗</span></span>
 </button>
 <div class="feedback-card" id="feedback-08"><span class="feedback-card__label">Sample feedback</span><blockquote>“The installation was planned around our working hours. That made it easier to keep the shop running.”</blockquote><span class="feedback-card__author">Local business</span><small>Illustrative image · sample review</small></div>
 </div></div><div class="row-1"><div class="ai-image-wrapper feedback-story" data-feedback-story="09">
 <button class="feedback-story__trigger" type="button" aria-expanded="false" aria-controls="feedback-09" aria-label="Read sample feedback: New home">
-<img src="./feedback/customer-story-09.webp" loading="lazy" decoding="async" width="800" height="1000" alt="Illustrative image: A couple outside their newly completed solar-equipped house" class="ai-image"/>
+<img data-full-src="./feedback/customer-story-09.webp" loading="lazy" decoding="async" width="800" height="1000" alt="Illustrative image: A couple outside their newly completed solar-equipped house" class="ai-image"/><noscript><img src="./feedback/customer-story-09.webp" loading="lazy" decoding="async" width="800" height="1000" alt="Illustrative image: A couple outside their newly completed solar-equipped house" class="ai-image"/></noscript>
 <span class="feedback-story__caption">New home<span aria-hidden="true">↗</span></span>
 </button>
 <div class="feedback-card" id="feedback-09"><span class="feedback-card__label">Sample feedback</span><blockquote>“We were kept informed from the roof survey through to the final walkthrough.”</blockquote><span class="feedback-card__author">New home</span><small>Illustrative image · sample review</small></div>
 </div><div class="ai-image-wrapper feedback-story" data-feedback-story="10">
 <button class="feedback-story__trigger" type="button" aria-expanded="false" aria-controls="feedback-10" aria-label="Read sample feedback: Aftercare">
-<img src="./feedback/customer-story-10.webp" loading="lazy" decoding="async" width="800" height="1000" alt="Illustrative image: A homeowner speaking with a support technician at home" class="ai-image"/>
+<img data-full-src="./feedback/customer-story-10.webp" loading="lazy" decoding="async" width="800" height="1000" alt="Illustrative image: A homeowner speaking with a support technician at home" class="ai-image"/><noscript><img src="./feedback/customer-story-10.webp" loading="lazy" decoding="async" width="800" height="1000" alt="Illustrative image: A homeowner speaking with a support technician at home" class="ai-image"/></noscript>
 <span class="feedback-story__caption">Aftercare<span aria-hidden="true">↗</span></span>
 </button>
 <div class="feedback-card" id="feedback-10"><span class="feedback-card__label">Sample feedback</span><blockquote>“It helped to know who to contact when we had a question after installation.”</blockquote><span class="feedback-card__author">Aftercare</span><small>Illustrative image · sample review</small></div>
 </div></div><div class="row-2"><div class="ai-image-wrapper feedback-story" data-feedback-story="11">
 <button class="feedback-story__trigger" type="button" aria-expanded="false" aria-controls="feedback-11" aria-label="Read sample feedback: Roof assessment">
-<img src="./feedback/customer-story-11.webp?v=media-200-800-1" loading="lazy" decoding="async" width="800" height="1000" alt="Illustrative image: A homeowner discussing roof plans with a solar professional" class="ai-image"/>
+<img data-full-src="./feedback/customer-story-11.webp?v=media-200-800-1" loading="lazy" decoding="async" width="800" height="1000" alt="Illustrative image: A homeowner discussing roof plans with a solar professional" class="ai-image"/><noscript><img src="./feedback/customer-story-11.webp?v=media-200-800-1" loading="lazy" decoding="async" width="800" height="1000" alt="Illustrative image: A homeowner discussing roof plans with a solar professional" class="ai-image"/></noscript>
 <span class="feedback-story__caption">Roof assessment<span aria-hidden="true">↗</span></span>
 </button>
 <div class="feedback-card" id="feedback-11"><span class="feedback-card__label">Sample feedback</span><blockquote>“They checked the roof carefully and talked us through where everything would go.”</blockquote><span class="feedback-card__author">Roof assessment</span><small>Illustrative image · sample review</small></div>
 </div><div class="ai-image-wrapper feedback-story" data-feedback-story="12">
 <button class="feedback-story__trigger" type="button" aria-expanded="false" aria-controls="feedback-12" aria-label="Read sample feedback: Daily routine">
-<img src="./feedback/customer-story-12.webp?v=media-200-800-1" loading="lazy" decoding="async" width="800" height="1000" alt="Illustrative image: A retired couple reviewing their solar monitor over morning tea" class="ai-image"/>
+<img data-full-src="./feedback/customer-story-12.webp?v=media-200-800-1" loading="lazy" decoding="async" width="800" height="1000" alt="Illustrative image: A retired couple reviewing their solar monitor over morning tea" class="ai-image"/><noscript><img src="./feedback/customer-story-12.webp?v=media-200-800-1" loading="lazy" decoding="async" width="800" height="1000" alt="Illustrative image: A retired couple reviewing their solar monitor over morning tea" class="ai-image"/></noscript>
 <span class="feedback-story__caption">Daily routine<span aria-hidden="true">↗</span></span>
 </button>
 <div class="feedback-card" id="feedback-12"><span class="feedback-card__label">Sample feedback</span><blockquote>“Checking the generation has become a small part of our morning routine.”</blockquote><span class="feedback-card__author">Daily routine</span><small>Illustrative image · sample review</small></div>
 </div></div><div class="row-1"><div class="ai-image-wrapper feedback-story" data-feedback-story="13">
 <button class="feedback-story__trigger" type="button" aria-expanded="false" aria-controls="feedback-13" aria-label="Read sample feedback: Home installation">
-<img src="./feedback/customer-story-13.webp?v=media-200-800-1" loading="lazy" decoding="async" width="800" height="1000" alt="Illustrative image: A woman inspecting the completed solar installation on her terrace" class="ai-image"/>
+<img data-full-src="./feedback/customer-story-13.webp?v=media-200-800-1" loading="lazy" decoding="async" width="800" height="1000" alt="Illustrative image: A woman inspecting the completed solar installation on her terrace" class="ai-image"/><noscript><img src="./feedback/customer-story-13.webp?v=media-200-800-1" loading="lazy" decoding="async" width="800" height="1000" alt="Illustrative image: A woman inspecting the completed solar installation on her terrace" class="ai-image"/></noscript>
 <span class="feedback-story__caption">Home installation<span aria-hidden="true">↗</span></span>
 </button>
 <div class="feedback-card" id="feedback-13"><span class="feedback-card__label">Sample feedback</span><blockquote>“The team worked neatly and walked us through the finished setup before wrapping up.”</blockquote><span class="feedback-card__author">Home installation</span><small>Illustrative image · sample review</small></div>
 </div><div class="ai-image-wrapper feedback-story" data-feedback-story="14">
 <button class="feedback-story__trigger" type="button" aria-expanded="false" aria-controls="feedback-14" aria-label="Read sample feedback: Cafe owner">
-<img src="./feedback/customer-story-14.webp" loading="lazy" decoding="async" width="800" height="1000" alt="Illustrative image: A cafe owner standing in a naturally lit Kerala cafe" class="ai-image"/>
+<img data-full-src="./feedback/customer-story-14.webp" loading="lazy" decoding="async" width="800" height="1000" alt="Illustrative image: A cafe owner standing in a naturally lit Kerala cafe" class="ai-image"/><noscript><img src="./feedback/customer-story-14.webp" loading="lazy" decoding="async" width="800" height="1000" alt="Illustrative image: A cafe owner standing in a naturally lit Kerala cafe" class="ai-image"/></noscript>
 <span class="feedback-story__caption">Cafe owner<span aria-hidden="true">↗</span></span>
 </button>
 <div class="feedback-card" id="feedback-14"><span class="feedback-card__label">Sample feedback</span><blockquote>“The advice was easy to follow and relevant to how we run our cafe each day.”</blockquote><span class="feedback-card__author">Cafe owner</span><small>Illustrative image · sample review</small></div>
 </div></div><div class="row-2"><div class="ai-image-wrapper feedback-story" data-feedback-story="15">
 <button class="feedback-story__trigger" type="button" aria-expanded="false" aria-controls="feedback-15" aria-label="Read sample feedback: Family decision">
-<img src="./feedback/customer-story-15.webp?v=media-200-800-1" loading="lazy" decoding="async" width="800" height="1000" alt="Illustrative image: A multigenerational family outside a home with rooftop solar" class="ai-image"/>
+<img data-full-src="./feedback/customer-story-15.webp?v=media-200-800-1" loading="lazy" decoding="async" width="800" height="1000" alt="Illustrative image: A multigenerational family outside a home with rooftop solar" class="ai-image"/><noscript><img src="./feedback/customer-story-15.webp?v=media-200-800-1" loading="lazy" decoding="async" width="800" height="1000" alt="Illustrative image: A multigenerational family outside a home with rooftop solar" class="ai-image"/></noscript>
 <span class="feedback-story__caption">Family decision<span aria-hidden="true">↗</span></span>
 </button>
 <div class="feedback-card" id="feedback-15"><span class="feedback-card__label">Sample feedback</span><blockquote>“Everyone in the family had questions. The team was patient and made sure we understood.”</blockquote><span class="feedback-card__author">Family decision</span><small>Illustrative image · sample review</small></div>
 </div><div class="ai-image-wrapper feedback-story" data-feedback-story="16">
 <button class="feedback-story__trigger" type="button" aria-expanded="false" aria-controls="feedback-16" aria-label="Read sample feedback: Simple monitoring">
-<img src="./feedback/customer-story-16.webp" loading="lazy" decoding="async" width="800" height="1000" alt="Illustrative image: A homeowner learning about a wall-mounted solar inverter" class="ai-image"/>
+<img data-full-src="./feedback/customer-story-16.webp" loading="lazy" decoding="async" width="800" height="1000" alt="Illustrative image: A homeowner learning about a wall-mounted solar inverter" class="ai-image"/><noscript><img src="./feedback/customer-story-16.webp" loading="lazy" decoding="async" width="800" height="1000" alt="Illustrative image: A homeowner learning about a wall-mounted solar inverter" class="ai-image"/></noscript>
 <span class="feedback-story__caption">Simple monitoring<span aria-hidden="true">↗</span></span>
 </button>
 <div class="feedback-card" id="feedback-16"><span class="feedback-card__label">Sample feedback</span><blockquote>“The walkthrough made the monitoring easy to understand, even for someone new to solar.”</blockquote><span class="feedback-card__author">Simple monitoring</span><small>Illustrative image · sample review</small></div>
 </div></div><div class="row-1"><div class="ai-image-wrapper feedback-story" data-feedback-story="17">
 <button class="feedback-story__trigger" type="button" aria-expanded="false" aria-controls="feedback-17" aria-label="Read sample feedback: Farmhouse">
-<img src="./feedback/customer-story-17.webp?v=media-200-800-1" loading="lazy" decoding="async" width="800" height="1000" alt="Illustrative image: A farmhouse owner beside his solar-equipped rural home" class="ai-image"/>
+<img data-full-src="./feedback/customer-story-17.webp?v=media-200-800-1" loading="lazy" decoding="async" width="800" height="1000" alt="Illustrative image: A farmhouse owner beside his solar-equipped rural home" class="ai-image"/><noscript><img src="./feedback/customer-story-17.webp?v=media-200-800-1" loading="lazy" decoding="async" width="800" height="1000" alt="Illustrative image: A farmhouse owner beside his solar-equipped rural home" class="ai-image"/></noscript>
 <span class="feedback-story__caption">Farmhouse<span aria-hidden="true">↗</span></span>
 </button>
 <div class="feedback-card" id="feedback-17"><span class="feedback-card__label">Sample feedback</span><blockquote>“They considered the building and the way we use electricity before suggesting a system.”</blockquote><span class="feedback-card__author">Farmhouse</span><small>Illustrative image · sample review</small></div>
 </div><div class="ai-image-wrapper feedback-story" data-feedback-story="18">
 <button class="feedback-story__trigger" type="button" aria-expanded="false" aria-controls="feedback-18" aria-label="Read sample feedback: A new beginning">
-<img src="./feedback/customer-story-18.webp" loading="lazy" decoding="async" width="800" height="1000" alt="Illustrative image: A couple relaxing on their veranda with solar panels overhead" class="ai-image"/>
+<img data-full-src="./feedback/customer-story-18.webp" loading="lazy" decoding="async" width="800" height="1000" alt="Illustrative image: A couple relaxing on their veranda with solar panels overhead" class="ai-image"/><noscript><img src="./feedback/customer-story-18.webp" loading="lazy" decoding="async" width="800" height="1000" alt="Illustrative image: A couple relaxing on their veranda with solar panels overhead" class="ai-image"/></noscript>
 <span class="feedback-story__caption">A new beginning<span aria-hidden="true">↗</span></span>
 </button>
 <div class="feedback-card" id="feedback-18"><span class="feedback-card__label">Sample feedback</span><blockquote>“We appreciated having one team guide us from the first conversation to the system handover.”</blockquote><span class="feedback-card__author">A new beginning</span><small>Illustrative image · sample review</small></div>
@@ -289,11 +309,11 @@
 <section class="solar-assembly" id="solar-installation" aria-label="Modular home solar installation">
   <figure class="solar-assembly__stage">
     <div class="solar-assembly__visual" role="img" aria-label="A modular home with two banks of solar panels mounted on its roof">
-      <img class="solar-assembly__layer" src="./solar-assembly/foundation.webp" alt="" width="1536" height="1024" loading="lazy" decoding="async">
-      <img class="solar-assembly__layer" src="./solar-assembly/house.webp" alt="" width="1536" height="1024" loading="lazy" decoding="async">
-      <img class="solar-assembly__layer" src="./solar-assembly/roof.webp?v=media-200-800-1" alt="" width="1536" height="1024" loading="lazy" decoding="async">
-      <img class="solar-assembly__layer" src="./solar-assembly/west-panels.webp" alt="" width="1536" height="1024" loading="lazy" decoding="async">
-      <img class="solar-assembly__layer" src="./solar-assembly/east-panels.webp" alt="" width="1536" height="1024" loading="lazy" decoding="async">
+      <img class="solar-assembly__layer" data-full-src="./solar-assembly/foundation.webp" alt="" width="1536" height="1024" loading="lazy" decoding="async"><noscript><img class="solar-assembly__layer" src="./solar-assembly/foundation.webp" alt="" width="1536" height="1024" loading="lazy" decoding="async"></noscript>
+      <img class="solar-assembly__layer" data-full-src="./solar-assembly/house.webp" alt="" width="1536" height="1024" loading="lazy" decoding="async"><noscript><img class="solar-assembly__layer" src="./solar-assembly/house.webp" alt="" width="1536" height="1024" loading="lazy" decoding="async"></noscript>
+      <img class="solar-assembly__layer" data-full-src="./solar-assembly/roof.webp?v=media-200-800-1" alt="" width="1536" height="1024" loading="lazy" decoding="async"><noscript><img class="solar-assembly__layer" src="./solar-assembly/roof.webp?v=media-200-800-1" alt="" width="1536" height="1024" loading="lazy" decoding="async"></noscript>
+      <img class="solar-assembly__layer" data-full-src="./solar-assembly/west-panels.webp" alt="" width="1536" height="1024" loading="lazy" decoding="async"><noscript><img class="solar-assembly__layer" src="./solar-assembly/west-panels.webp" alt="" width="1536" height="1024" loading="lazy" decoding="async"></noscript>
+      <img class="solar-assembly__layer" data-full-src="./solar-assembly/east-panels.webp" alt="" width="1536" height="1024" loading="lazy" decoding="async"><noscript><img class="solar-assembly__layer" src="./solar-assembly/east-panels.webp" alt="" width="1536" height="1024" loading="lazy" decoding="async"></noscript>
     </div>
     <figcaption class="solar-assembly__caption">
       <span class="solar-assembly__step">Rooftop solar installed</span>
@@ -303,9 +323,41 @@
 </section><script>
 (() => {
   const viewport = window.frameElement ? window.parent : window;
-  if (!viewport.matchMedia('(max-width: 767px), (max-width: 1024px) and (pointer: coarse)').matches) return;
+  const mobile = viewport.matchMedia('(max-width: 767px), (max-width: 1024px) and (pointer: coarse)').matches;
+  for (const image of document.querySelectorAll('img[data-full-src]')) {
+    if (!mobile) image.src = image.dataset.fullSrc;
+  }
+  if (!mobile) return;
 
   const gallery = document.getElementById('ai-media');
+  const rooftop = document.getElementById('solar-installation');
+  document.documentElement.setAttribute('data-mobile-portal', '');
+  const artObserver = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      entry.target.setAttribute('data-mobile-art-ready', '');
+      artObserver.unobserve(entry.target);
+    }
+  }, { rootMargin: '70% 0px' });
+  for (const [section, columns, rows] of [[gallery, 3, 6], [rooftop, 5, 1]]) {
+    section.querySelectorAll('img[data-full-src]').forEach((image, index) => {
+      const tile = document.createElement('span');
+      tile.className = image.className + ' mobile-portal-image';
+      tile.dataset.fullSrc = image.dataset.fullSrc;
+      if (image.alt) {
+        tile.setAttribute('role', 'img');
+        tile.setAttribute('aria-label', image.alt);
+      } else {
+        tile.setAttribute('aria-hidden', 'true');
+      }
+      const x = (index % columns) * 100 / (columns - 1);
+      const y = rows === 1 ? 0 : Math.floor(index / columns) * 100 / (rows - 1);
+      tile.style.backgroundPosition = x + '% ' + y + '%';
+      image.replaceWith(tile);
+    });
+    artObserver.observe(section);
+  }
+
   const titles = [...gallery.querySelectorAll('[ai-img]')];
   // Set up the mobile gallery before Webflow binds its desktop scroll and hover effects.
   gallery.setAttribute('data-story-flow', '');
@@ -377,4 +429,4 @@ if (!document.getElementById('ai-media').hasAttribute('data-story-flow')) {
     mkBlank = makeMapper(innerWidth * 0.025);   // 2.5 vw
   });
 }
-</script><script src="./customer-stories.js?v=mobile-story-flow-1"></script><script src="./appointment.js?v=whatsapp-cta-3"></script><script src="./solar-assembly.js?v=1"></script><script src="./embed-bridge.js?v=5"></script></body></html>
+</script><script src="./customer-stories.js?v=mobile-story-flow-1"></script><script src="./appointment.js?v=mobile-render-1"></script><script src="./solar-assembly.js?v=mobile-render-1"></script><script src="./embed-bridge.js?v=mobile-render-1"></script></body></html>

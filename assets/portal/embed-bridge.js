@@ -20,6 +20,8 @@
   const origin = location.origin;
   const appointment = document.getElementById('aptech-appointment');
   let touchY = null;
+  let touchFrame = 0;
+  let touchDelta = 0;
   let targetScroll = 0;
 
   function send(type, data) {
@@ -35,7 +37,11 @@
     const top = event.data.top;
     if (!Number.isFinite(top)) return;
     targetScroll = top;
-    if (Math.abs(scrollY - top) > .5) scrollTo({ top, behavior: 'instant' });
+    if (Math.abs(scrollY - top) > .5) {
+      scrollTo({ top, behavior: 'instant' });
+      // Record the actual position after WebKit rounds or clamps the request.
+      targetScroll = scrollY;
+    }
   });
 
   window.addEventListener('wheel', event => {
@@ -63,11 +69,20 @@
     if (touchY === null || event.touches.length !== 1) return;
     event.preventDefault();
     const y = event.touches[0].clientY;
-    send('portal:scroll', { delta: touchY - y, logical: true });
+    touchDelta += touchY - y;
     touchY = y;
+    if (!touchFrame) {
+      touchFrame = requestAnimationFrame(() => {
+        send('portal:scroll', { delta: touchDelta, logical: true });
+        touchDelta = 0;
+        touchFrame = 0;
+      });
+    }
   }, { passive: false });
 
-  window.addEventListener('touchend', () => { touchY = null; }, { passive: true });
+  function endTouch() { touchY = null; }
+  window.addEventListener('touchend', endTouch, { passive: true });
+  window.addEventListener('touchcancel', endTouch, { passive: true });
 
   window.addEventListener('keydown', event => {
     if (appointment?.open || event.target.closest('input, textarea, select, button, [contenteditable="true"]') || event.metaKey || event.ctrlKey || event.altKey) return;

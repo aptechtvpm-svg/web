@@ -79,6 +79,8 @@
   function renderConversation() {
     frame = 0;
     const bounds = section.getBoundingClientRect();
+    if (document.documentElement.hasAttribute('data-mobile-portal') &&
+        (bounds.top > innerHeight || bounds.bottom < 0)) return;
     const progress = Math.max(0, Math.min(1, -bounds.top / Math.max(1, bounds.height - innerHeight)));
     const position = showFull || motion.matches ? messages.length : Math.min(messages.length, progress / .88 * messages.length);
     section.toggleAttribute('data-chat-static', showFull || motion.matches);

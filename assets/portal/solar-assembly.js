@@ -25,6 +25,8 @@
     const bounds = section.getBoundingClientRect();
     // Start revealing the foundation just before the stage reaches its pinned position.
     const lead = innerHeight * .18;
+    if (document.documentElement.hasAttribute('data-mobile-portal') &&
+        (bounds.top > innerHeight || bounds.bottom < 0)) return;
     const progress = clamp((lead - bounds.top) / (bounds.height - innerHeight + lead));
     section.style.setProperty('--assembly-progress', progress.toFixed(4));
     section.style.setProperty('--assembly-camera', `${(5 - progress * 9).toFixed(2)}%`);
@@ -60,7 +62,11 @@
     section.toggleAttribute('data-animate', !motion.matches);
     if (motion.matches) {
       section.style.removeProperty('--assembly-camera');
-      for (const layer of layers) layer.removeAttribute('style');
+      for (const layer of layers) {
+        layer.style.removeProperty('--layer-opacity');
+        layer.style.removeProperty('--layer-x');
+        layer.style.removeProperty('--layer-y');
+      }
       label.textContent = finalLabel;
     }
     schedule();
