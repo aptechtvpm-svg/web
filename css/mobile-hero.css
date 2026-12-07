@@ -1,0 +1,129 @@
+.solar-mobile-hero,
+.solar-home-mobile-brand { display: none; }
+
+@media (max-width: 600px) {
+  html:has(.solar-loader[open]) { overflow: visible; }
+  .solar-loader[open], .solar-hero .solar-stage { display: none; }
+  .solar-hero[data-scroll-video] { min-height: 0; }
+
+  .solar-mobile-hero {
+    display: block;
+    box-sizing: border-box;
+    min-height: 100vh;
+    min-height: 100svh;
+    padding:
+      max(98px, calc(14.25svh + env(safe-area-inset-top)))
+      max(24px, env(safe-area-inset-right))
+      max(40svh, 215px)
+      max(24px, env(safe-area-inset-left));
+    background:
+      linear-gradient(180deg, #000 0%, transparent 57%),
+      #000 url("../assets/images/aptech-mobile-hero.webp") center 63% / cover no-repeat;
+    color: #fff;
+  }
+
+  .solar-mobile-hero__copy {
+    font-family: "SF Pro Display", system-ui, sans-serif;
+  }
+
+  .solar-mobile-hero__copy h1 {
+    margin: 0;
+    color: inherit;
+    font-size: clamp(2.3rem, 13.15vw, 5rem);
+    font-weight: 700;
+    line-height: .97;
+    letter-spacing: -.065em;
+  }
+
+  .solar-mobile-hero__copy p {
+    max-width: 16em;
+    margin: clamp(18px, 5.2vw, 30px) 0 0;
+    color: #efefef;
+    font-size: clamp(1rem, 4.9vw, 1.5rem);
+    line-height: 1.27;
+    letter-spacing: -.018em;
+  }
+
+  .solar-mobile-hero__copy .solar-mobile-hero__booking {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    box-sizing: border-box;
+    min-height: 44px;
+    margin-top: clamp(18px, 5.1vw, 32px);
+    padding: 10px 19px;
+    border-radius: 100px;
+    background: #9af038;
+    color: #071106;
+    font-size: clamp(1rem, 4.25vw, 1.3rem);
+    font-weight: 700;
+    line-height: 1.15;
+    text-decoration: none;
+  }
+
+  .solar-mobile-hero__booking:focus-visible,
+  .solar-header[data-hero-nav] :is(.solar-menu-toggle, .solar-logo):focus-visible {
+    outline: 2px solid #dbffc2;
+    outline-offset: 4px;
+  }
+
+  .solar-header[data-hero-nav] {
+    padding: calc(16px + env(safe-area-inset-top))
+      max(20px, env(safe-area-inset-right)) 0 max(24px, env(safe-area-inset-left));
+  }
+
+  .solar-header[data-hero-nav] .solar-nav {
+    width: 100%;
+    padding: 0;
+    border: 0;
+    background: none;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    box-shadow: none;
+    animation: none;
+    pointer-events: none;
+  }
+
+  .solar-header[data-hero-nav] :is(.solar-menu-toggle, .solar-nav-item.solar-logo) {
+    pointer-events: auto;
+  }
+
+  .solar-header[data-hero-nav] .solar-nav-item.solar-logo {
+    width: auto;
+    min-height: 44px;
+    padding: 0;
+  }
+
+  .solar-header[data-hero-nav] .solar-logo :is(.solar-nav-mark, span),
+  .solar-header[data-hero-nav] .solar-menu-toggle span:first-child {
+    display: none;
+  }
+
+  .solar-header[data-hero-nav] .solar-home-mobile-brand {
+    display: block;
+    width: clamp(105px, 30vw, 154px);
+    height: auto;
+  }
+
+  .solar-header[data-hero-nav] .solar-menu-toggle {
+    display: grid;
+    place-items: center;
+    box-sizing: border-box;
+    width: 44px;
+    padding: 0;
+    min-height: 44px;
+    border: 1px solid #ffffff27;
+    background: linear-gradient(145deg, #ffffff28, #ffffff08 78%);
+    box-shadow: inset 0 1px 3px #ffffff10;
+  }
+
+  .solar-header[data-hero-nav] .solar-menu-icon,
+  .solar-header[data-hero-nav] .solar-menu-icon::before,
+  .solar-header[data-hero-nav] .solar-menu-icon::after {
+    width: 18px;
+  }
+
+  .solar-header[data-hero-nav] .solar-mobile-menu {
+    margin-inline: auto 0;
+  }
+}
