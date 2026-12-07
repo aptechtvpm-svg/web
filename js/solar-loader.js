@@ -7,11 +7,13 @@
   const status = loader.querySelector('[role="status"]');
   const progress = loader.querySelector('progress');
   const percent = loader.querySelector('.solar-loader__percent');
-  const retry = loader.querySelector('.solar-loader__retry');
+  const entry = window.aptechHomeEntry;
   const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
   const video = document.querySelector('.solar-hero video');
   const poster = document.querySelector('.solar-hero-poster');
+  const mobileHero = document.querySelector('.solar-mobile-hero');
+  const bareRoof = mobileHero?.querySelector('.solar-mobile-hero__roof');
   const interaction = new AbortController();
   const { signal: interactionSignal } = interaction;
   let width = 0;
@@ -142,57 +144,37 @@
     scheduleFrame();
   }
 
-  function loadVideo(signal) {
-    // Keep the original URL: native byte-range loading avoids holding the entire
-    // MP4 in memory and works when mobile browsers limit media preloading.
-    return new Promise((resolve, reject) => {
-      function finish(error) {
-        video.removeEventListener('loadeddata', ready);
-        video.removeEventListener('error', failed);
-        signal.removeEventListener('abort', aborted);
-        if (error) reject(error);
-        else resolve();
-      }
-      const ready = () => finish();
-      const failed = () => finish(video.error || new Error('Video unavailable'));
-      const aborted = () => finish(new Error('Video still buffering'));
-      video.addEventListener('loadeddata', ready);
-      video.addEventListener('error', failed);
-      signal.addEventListener('abort', aborted, { once: true });
-      video.muted = true;
-      video.playsInline = true;
-      video.preload = 'auto';
-      video.load();
-      if (video.readyState >= 2) ready();
-    });
-  }
-
-  async function prepareSite() {
-    const controller = new AbortController();
-    const animated = !motion.matches && CSS.supports('position', 'sticky');
-    const tasks = [() => poster.decode()];
-    if (animated) tasks.push(() => loadVideo(controller.signal));
-    let completed = 0;
+  async function prepareArtwork(animate) {
+    const images = [poster];
+    if (animate) {
+      bareRoof.src = bareRoof.dataset.src;
+      images.push(bareRoof);
+    }
     let deadline;
-    retry.hidden = true;
-    status.textContent = 'Loading Aptech Solar';
-    showProgress(0);
     try {
-      // Only the first frame is useful for entry. Neither a slow video, a
-      // missing image, nor iOS withholding loadeddata may trap the visitor.
-      await Promise.race([
-        Promise.allSettled(tasks.map(async load => {
-          try { await load(); }
-          finally { showProgress(Math.round(++completed / tasks.length * 100)); }
-        })),
-        new Promise(resolve => { deadline = setTimeout(resolve, 3500); }),
+      return await Promise.race([
+        Promise.all(images.map(image => image.decode())).then(() => true, () => false),
+        new Promise(resolve => { deadline = setTimeout(() => resolve(false), 3000); }),
       ]);
     } finally {
       clearTimeout(deadline);
-      controller.abort();
     }
+  }
 
-    try { await window.aptechHomeEntry?.prepare?.(); } catch {}
+  async function prepareSite() {
+    const useVideo = entry?.usesHeroVideo();
+    const animateRoof = bareRoof && entry?.phone.matches && entry.homeHash && !entry.returning &&
+      !motion.matches && CSS.supports('width', '1cqh');
+
+    const artReady = prepareArtwork(animateRoof).then(ready => {
+      showProgress(useVideo ? 33 : 90);
+      return ready;
+    });
+    await Promise.all([artReady, useVideo && entry.loadHeroVideo(video)]);
+    const installRoof = await artReady && animateRoof && entry.phone.matches && !motion.matches;
+    if (installRoof) mobileHero.setAttribute('data-installing', '');
+
+    try { await entry?.prepare?.(); } catch {}
     showProgress(100);
     status.textContent = 'Ready';
     if (!motion.matches && context) {
@@ -210,8 +192,8 @@
     // Closing releases native modal focus/inertness and notifies site.js.
     if (typeof loader.close === 'function') loader.close();
     loader.remove();
+    if (installRoof) setTimeout(() => mobileHero.removeAttribute('data-installing'), 1550);
   }
 
-  retry.addEventListener('click', prepareSite);
   prepareSite();
 })();

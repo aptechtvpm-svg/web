@@ -23,8 +23,9 @@ const header = document.querySelector('.solar-header');
 const video = hero.querySelector('video');
 const wordmark = hero.querySelector('.solar-wordmark');
 const cue = hero.querySelector('.solar-scroll-cue');
-const mobileHero = matchMedia('(max-width: 600px)');
-const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+const homeEntry = window.aptechHomeEntry;
+const mobileHero = homeEntry.phone;
+const reducedMotion = homeEntry.motion;
 const loader = document.querySelector('.solar-loader[open]');
 const videoScroll = 0.88 * (220 / 320);
 const extraBrandScroll = 100 / 320;
@@ -99,7 +100,7 @@ function scheduleScrollVideo() {
 }
 
 function configureScrollVideo() {
-  const enabled = !mobileHero.matches && !reducedMotion.matches && CSS.supports('position', 'sticky') && !video.error;
+  const enabled = homeEntry.usesHeroVideo() && !video.error && !video.hasAttribute('data-unavailable');
   hero.toggleAttribute('data-scroll-video', enabled);
   if (!enabled) {
     hero.removeAttribute('data-frame-ready');
@@ -109,12 +110,13 @@ function configureScrollVideo() {
     return;
   }
 
-  if (video.preload === 'none' && !loader?.open) {
-    video.preload = 'auto';
-    video.load();
-  }
   if (video.readyState >= HTMLMediaElement.HAVE_CURRENT_DATA) hero.setAttribute('data-frame-ready', '');
   syncScrollVideo();
+}
+
+function handleHeroMode() {
+  configureScrollVideo();
+  if (homeEntry.usesHeroVideo() && !loader?.open) homeEntry.loadHeroVideo(video).then(configureScrollVideo);
 }
 
 window.addEventListener('scroll', scheduleScrollVideo, { passive: true });
@@ -128,9 +130,9 @@ video.addEventListener('loadeddata', () => {
 });
 video.addEventListener('seeked', scheduleScrollVideo);
 video.addEventListener('error', configureScrollVideo);
-reducedMotion.addEventListener?.('change', configureScrollVideo);
-mobileHero.addEventListener?.('change', configureScrollVideo);
-loader?.addEventListener('close', configureScrollVideo, { once: true });
+reducedMotion.addEventListener?.('change', handleHeroMode);
+mobileHero.addEventListener?.('change', handleHeroMode);
+loader?.addEventListener('close', handleHeroMode, { once: true });
 
 cue.addEventListener('click', event => {
   if (!hero.hasAttribute('data-scroll-video') || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
@@ -138,10 +140,9 @@ cue.addEventListener('click', event => {
   window.scrollBy({ top: stage.offsetHeight * 0.9, behavior: 'smooth' });
 });
 
-configureScrollVideo();
+handleHeroMode();
 
 // Fresh entry starts at zero; returning from an inner page lands on the final hero frame.
-const homeEntry = window.aptechHomeEntry;
 function positionHomeEntry() {
   if (!homeEntry?.homeHash) return;
   const top = homeEntry.returning && !mobileHero.matches
@@ -157,7 +158,7 @@ if (homeEntry) homeEntry.prepare = async () => {
   // Keep the loader over the page until the final video frame is decoded.
   if (video.seeking) await new Promise(resolve => {
     const done = () => { video.removeEventListener('seeked', done); clearTimeout(deadline); resolve(); };
-    const deadline = setTimeout(done, 3000);
+    const deadline = setTimeout(done, 1500);
     video.addEventListener('seeked', done, { once: true });
   });
 };
