@@ -1,6 +1,17 @@
 (() => {
   const section = document.querySelector('#portal-to-the-future');
   if (!section) return;
+  if (document.documentElement.dataset.portalLayout === 'phone') {
+    // Resolve direct links after the modal loader has released the page.
+    const alignAnchor = () => {
+      const target = document.getElementById(location.hash.slice(1));
+      if (target && section.contains(target)) target.scrollIntoView({ block: 'start' });
+    };
+    const loader = document.querySelector('.solar-loader[open]');
+    if (loader) loader.addEventListener('close', alignAnchor, { once: true });
+    else alignAnchor();
+    return;
+  }
   const frame = section.querySelector('iframe');
   const viewport = section.querySelector('.portal-section__viewport');
   const sunCue = section.querySelector('.portal-section__sun-cue');
@@ -141,4 +152,5 @@
   window.addEventListener('pageshow', schedule);
   resizeFrame();
   queueAnchor();
+  if (frame.dataset.src) frame.src = frame.dataset.src;
 })();
