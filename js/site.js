@@ -23,6 +23,7 @@ const header = document.querySelector('.solar-header');
 const video = hero.querySelector('video');
 const wordmark = hero.querySelector('.solar-wordmark');
 const cue = hero.querySelector('.solar-scroll-cue');
+const mobileHero = matchMedia('(max-width: 600px)');
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 const loader = document.querySelector('.solar-loader[open]');
 const videoScroll = 0.88 * (220 / 320);
@@ -69,13 +70,15 @@ function syncWordmark(progress) {
 function syncScrollVideo() {
   scheduledFrame = 0;
   const { top: heroTop, bottom: heroBottom } = hero.getBoundingClientRect();
+  const isMobile = mobileHero.matches;
   const atFinishedHero = document.documentElement.hasAttribute('data-home-return') &&
     -heroTop >= Math.max(0, hero.offsetHeight - stage.offsetHeight) * .94;
-  const afterHero = heroBottom <= 1 || atFinishedHero;
-  header.toggleAttribute('data-nav-visible', afterHero);
-  header.toggleAttribute('inert', !afterHero);
+  const showNavigation = isMobile || heroBottom <= 1 || atFinishedHero;
+  header.toggleAttribute('data-hero-nav', isMobile && heroTop >= -60);
+  header.toggleAttribute('data-nav-visible', showNavigation);
+  header.toggleAttribute('inert', !showNavigation);
   if (cueReady) cue.toggleAttribute('data-cue-hidden', heroTop < -12);
-  if (!hero.hasAttribute('data-scroll-video')) return;
+  if (isMobile || !hero.hasAttribute('data-scroll-video')) return;
 
   const scrollDistance = hero.offsetHeight - stage.offsetHeight;
   const progress = clampProgress(-heroTop / scrollDistance);
@@ -96,7 +99,7 @@ function scheduleScrollVideo() {
 }
 
 function configureScrollVideo() {
-  const enabled = !reducedMotion.matches && CSS.supports('position', 'sticky') && !video.error;
+  const enabled = !mobileHero.matches && !reducedMotion.matches && CSS.supports('position', 'sticky') && !video.error;
   hero.toggleAttribute('data-scroll-video', enabled);
   if (!enabled) {
     hero.removeAttribute('data-frame-ready');
@@ -126,6 +129,7 @@ video.addEventListener('loadeddata', () => {
 video.addEventListener('seeked', scheduleScrollVideo);
 video.addEventListener('error', configureScrollVideo);
 reducedMotion.addEventListener?.('change', configureScrollVideo);
+mobileHero.addEventListener?.('change', configureScrollVideo);
 loader?.addEventListener('close', configureScrollVideo, { once: true });
 
 cue.addEventListener('click', event => {
@@ -140,7 +144,7 @@ configureScrollVideo();
 const homeEntry = window.aptechHomeEntry;
 function positionHomeEntry() {
   if (!homeEntry?.homeHash) return;
-  const top = homeEntry.returning
+  const top = homeEntry.returning && !mobileHero.matches
     ? hero.offsetTop + Math.max(0, hero.offsetHeight - stage.offsetHeight)
     : 0;
   window.scrollTo({ top, behavior: 'instant' });
