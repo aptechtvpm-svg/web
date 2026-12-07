@@ -16,12 +16,6 @@
   overflow: clip;
 }
 
-@media (hover: none), (pointer: coarse) {
-  .portal-section__viewport {
-    height: 100dvh;
-  }
-}
-
 .portal-section__frame {
   display: block;
   width: 100%;
