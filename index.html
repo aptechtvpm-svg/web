@@ -51,6 +51,23 @@
 	
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <script src="./js/home-entry.js?v=hero-ready-1"></script>
+<script>
+  (() => {
+    const agent = navigator.userAgent;
+    const touch = navigator.maxTouchPoints > 0;
+    const shortSide = Math.min(screen.width, screen.height);
+    const android = /Android/i.test(agent);
+    const tablet = window.aptechHomeEntry?.layout === 'tablet' ||
+      /\b(iPad|Tablet|PlayBook|Silk|SM-[TX]\d+[A-Z]*|GT-P\d+[A-Z]*)\b/i.test(agent) ||
+      (android && !/\bMobile\b/i.test(agent)) ||
+      (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1) ||
+      (touch && shortSide >= 540 && matchMedia('(hover: none) and (pointer: coarse)').matches);
+    const handset = /\b(iPhone|iPod|Windows Phone)\b/i.test(agent) ||
+      (android && /\bMobile\b/i.test(agent)) || (touch && shortSide < 540);
+    const phone = !tablet && (handset || matchMedia('(max-width: 600px)').matches);
+    document.documentElement.dataset.portalLayout = phone ? 'phone' : 'embedded';
+  })();
+</script>
 <link rel="preload" as="image" href="./assets/videos/hero/solar-poster.jpg" media="(width > 600px)" fetchpriority="high" />
 <link rel="preload" as="image" href="./assets/images/aptech-mobile-hero.webp" media="(max-width: 600px)" fetchpriority="high" />
 <link rel="preload" as="image" href="./assets/images/satellite-solar-cells.webp" id="solar-card-texture" />
@@ -242,6 +259,7 @@
 <link rel="stylesheet" href="./css/portal-embed.css?v=mobile-scroll-2" />
 <link rel="stylesheet" href="./css/aptech-footer.css?v=lockup-1" />
 <link rel="stylesheet" href="./css/whatsapp.css?v=1">
+<link rel="stylesheet" href="./css/portal-phone.css?v=1">
 <link rel="stylesheet" href="./css/mobile-hero.css?v=roof-install-1">
   <noscript>
     <style>
@@ -1071,10 +1089,241 @@
 		</section>
     <section class="portal-section" id="portal-to-the-future" aria-label="Aptech Solar — Customer Stories">
       <div class="portal-section__viewport">
-        <iframe class="portal-section__frame" src="./assets/portal/index.html?v=whatsapp-1" title="Aptech Solar — customer stories and contact" loading="lazy" allow="fullscreen" allowfullscreen></iframe>
+        <iframe class="portal-section__frame" data-src="./assets/portal/index.html?v=whatsapp-1" title="Aptech Solar — customer stories and contact" loading="lazy" allow="fullscreen" allowfullscreen></iframe>
+        <noscript>
+          <iframe class="portal-section__frame" src="./assets/portal/index.html?v=whatsapp-1" title="Aptech Solar — customer stories and contact" loading="lazy" allow="fullscreen" allowfullscreen></iframe>
+        </noscript>
         <button class="portal-section__sun-cue" type="button" hidden>
           Scroll to explore <span aria-hidden="true">↓</span>
         </button>
+      </div>
+      <div class="portal-phone">
+        <section class="stories" id="ai-media" aria-labelledby="stories-title">
+          <div class="hero-copy"><p class="kicker">Customer feedback</p> <h2 id="stories-title">Life with <span class="title-gradient">Aptech.</span></h2> <p class="lead">Every roof has a story. Explore the experiences.</p></div>
+          <div class="story-grid feature-stories">
+            <details class="story">
+              <summary>
+                <img src="./assets/portal/phone-story-01.webp" width="390" height="488" alt="Illustrative image: A couple on their home terrace beside rooftop solar panels" loading="lazy" decoding="async">
+                <span class="story-title">Homeowners<i aria-hidden="true">↗</i></span>
+              </summary>
+              <blockquote>“The team explained each step clearly. We felt comfortable asking questions before deciding on solar.”</blockquote>
+              <small>Illustrative image · sample review</small>
+            </details>
+            <details class="story">
+              <summary>
+                <img src="./assets/portal/phone-story-02.webp" width="390" height="488" alt="Illustrative image: A woman sharing a solar monitoring screen with her partner" loading="lazy" decoding="async">
+                <span class="story-title">Home monitoring<i aria-hidden="true">↗</i></span>
+              </summary>
+              <blockquote>“I like being able to open the app and see how our system is doing during the day.”</blockquote>
+              <small>Illustrative image · sample review</small>
+            </details>
+            <details class="story">
+              <summary>
+                <img src="./assets/portal/phone-story-03.webp" width="390" height="488" alt="Illustrative image: An older homeowner beside a completed rooftop solar array" loading="lazy" decoding="async">
+                <span class="story-title">Rooftop installation<i aria-hidden="true">↗</i></span>
+              </summary>
+              <blockquote>“They took time to plan the layout around our terrace. We still have room to use the roof.”</blockquote>
+              <small>Illustrative image · sample review</small>
+            </details>
+            <details class="story">
+              <summary>
+                <img src="./assets/portal/phone-story-04.webp" width="390" height="488" alt="Illustrative image: A family in the garden of a solar-powered home" loading="lazy" decoding="async">
+                <span class="story-title">Family home<i aria-hidden="true">↗</i></span>
+              </summary>
+              <blockquote>“We wanted to make better use of the sunlight on our roof. The whole process felt straightforward.”</blockquote>
+              <small>Illustrative image · sample review</small>
+            </details>
+          </div>
+          <details class="story-more">
+            <summary>View 14 more stories</summary>
+            <div class="story-grid">
+              <details class="story">
+                <summary><span class="story-art" role="img" aria-label="Illustrative image: A tailoring workshop owner beside her sewing machine" style="--story-x:50%;--story-y:20%"></span><span class="story-title">Small business<i aria-hidden="true">↗</i></span></summary>
+                <blockquote>“They listened to how I use power in my workshop and helped me understand the options.”</blockquote>
+                <small>Illustrative image · sample review</small>
+              </details>
+              <details class="story">
+                <summary><span class="story-art" role="img" aria-label="Illustrative image: Homeowners talking with a solar technician on their terrace" style="--story-x:100%;--story-y:20%"></span><span class="story-title">System handover<i aria-hidden="true">↗</i></span></summary>
+                <blockquote>“Before leaving, the technician showed us the controls and answered all our questions.”</blockquote>
+                <small>Illustrative image · sample review</small>
+              </details>
+              <details class="story">
+                <summary><span class="story-art" role="img" aria-label="Illustrative image: An older woman tending plants beside rooftop solar panels" style="--story-x:0%;--story-y:40%"></span><span class="story-title">Everyday solar<i aria-hidden="true">↗</i></span></summary>
+                <blockquote>“I was worried it would be complicated. Once it was explained, using the system felt simple.”</blockquote>
+                <small>Illustrative image · sample review</small>
+              </details>
+              <details class="story">
+                <summary><span class="story-art" role="img" aria-label="Illustrative image: A small grocery shop owner outside a solar-equipped building" style="--story-x:50%;--story-y:40%"></span><span class="story-title">Local business<i aria-hidden="true">↗</i></span></summary>
+                <blockquote>“The installation was planned around our working hours. That made it easier to keep the shop running.”</blockquote>
+                <small>Illustrative image · sample review</small>
+              </details>
+              <details class="story">
+                <summary><span class="story-art" role="img" aria-label="Illustrative image: A couple outside their newly completed solar-equipped house" style="--story-x:100%;--story-y:40%"></span><span class="story-title">New home<i aria-hidden="true">↗</i></span></summary>
+                <blockquote>“We were kept informed from the roof survey through to the final walkthrough.”</blockquote>
+                <small>Illustrative image · sample review</small>
+              </details>
+              <details class="story">
+                <summary><span class="story-art" role="img" aria-label="Illustrative image: A homeowner speaking with a support technician at home" style="--story-x:0%;--story-y:60%"></span><span class="story-title">Aftercare<i aria-hidden="true">↗</i></span></summary>
+                <blockquote>“It helped to know who to contact when we had a question after installation.”</blockquote>
+                <small>Illustrative image · sample review</small>
+              </details>
+              <details class="story">
+                <summary><span class="story-art" role="img" aria-label="Illustrative image: A homeowner discussing roof plans with a solar professional" style="--story-x:50%;--story-y:60%"></span><span class="story-title">Roof assessment<i aria-hidden="true">↗</i></span></summary>
+                <blockquote>“They checked the roof carefully and talked us through where everything would go.”</blockquote>
+                <small>Illustrative image · sample review</small>
+              </details>
+              <details class="story">
+                <summary><span class="story-art" role="img" aria-label="Illustrative image: A retired couple reviewing their solar monitor over morning tea" style="--story-x:100%;--story-y:60%"></span><span class="story-title">Daily routine<i aria-hidden="true">↗</i></span></summary>
+                <blockquote>“Checking the generation has become a small part of our morning routine.”</blockquote>
+                <small>Illustrative image · sample review</small>
+              </details>
+              <details class="story">
+                <summary><span class="story-art" role="img" aria-label="Illustrative image: A woman inspecting the completed solar installation on her terrace" style="--story-x:0%;--story-y:80%"></span><span class="story-title">Home installation<i aria-hidden="true">↗</i></span></summary>
+                <blockquote>“The team worked neatly and walked us through the finished setup before wrapping up.”</blockquote>
+                <small>Illustrative image · sample review</small>
+              </details>
+              <details class="story">
+                <summary><span class="story-art" role="img" aria-label="Illustrative image: A cafe owner standing in a naturally lit Kerala cafe" style="--story-x:50%;--story-y:80%"></span><span class="story-title">Cafe owner<i aria-hidden="true">↗</i></span></summary>
+                <blockquote>“The advice was easy to follow and relevant to how we run our cafe each day.”</blockquote>
+                <small>Illustrative image · sample review</small>
+              </details>
+              <details class="story">
+                <summary><span class="story-art" role="img" aria-label="Illustrative image: A multigenerational family outside a home with rooftop solar" style="--story-x:100%;--story-y:80%"></span><span class="story-title">Family decision<i aria-hidden="true">↗</i></span></summary>
+                <blockquote>“Everyone in the family had questions. The team was patient and made sure we understood.”</blockquote>
+                <small>Illustrative image · sample review</small>
+              </details>
+              <details class="story">
+                <summary><span class="story-art" role="img" aria-label="Illustrative image: A homeowner learning about a wall-mounted solar inverter" style="--story-x:0%;--story-y:100%"></span><span class="story-title">Simple monitoring<i aria-hidden="true">↗</i></span></summary>
+                <blockquote>“The walkthrough made the monitoring easy to understand, even for someone new to solar.”</blockquote>
+                <small>Illustrative image · sample review</small>
+              </details>
+              <details class="story">
+                <summary><span class="story-art" role="img" aria-label="Illustrative image: A farmhouse owner beside his solar-equipped rural home" style="--story-x:50%;--story-y:100%"></span><span class="story-title">Farmhouse<i aria-hidden="true">↗</i></span></summary>
+                <blockquote>“They considered the building and the way we use electricity before suggesting a system.”</blockquote>
+                <small>Illustrative image · sample review</small>
+              </details>
+              <details class="story">
+                <summary><span class="story-art" role="img" aria-label="Illustrative image: A couple relaxing on their veranda with solar panels overhead" style="--story-x:100%;--story-y:100%"></span><span class="story-title">A new beginning<i aria-hidden="true">↗</i></span></summary>
+                <blockquote>“We appreciated having one team guide us from the first conversation to the system handover.”</blockquote>
+                <small>Illustrative image · sample review</small>
+              </details>
+            </div>
+          </details>
+        </section>
+        <section class="discovery" aria-labelledby="discovery-title">
+          <div class="discovery-card">
+            <img src="./assets/portal/phone-discovery.webp" alt="A Kerala home with rooftop solar at dusk" width="720" height="497" loading="lazy" decoding="async">
+            <div class="discovery-copy"><h2 id="discovery-title">Sunlight.<br>Made yours.</h2> <a class="pill-link" href="https://www.google.com/search?q=best+solar+installation+services+in+Kerala" target="_blank" rel="noopener noreferrer">Search solar on Google <span aria-hidden="true">↗</span></a></div>
+          </div>
+          <details class="disclosure">
+            <summary>View illustrative business profile</summary>
+            <img class="profile-preview" width="700" height="467" src="./assets/portal/phone-business-profile.webp" alt="Illustrative Aptech business profile design. Ratings, reviews and location are illustrative." loading="lazy" decoding="async">
+          </details>
+        </section>
+        <section class="power" aria-labelledby="power-title">
+          <h2 id="power-title">Your roof turns sunlight into power.</h2>
+          <p class="lead">Plan each component, follow your system’s output, and make clean energy work around daily life.</p>
+          <ul class="hardware">
+            <li>
+              <img src="./assets/portal/phone-solar-panel.webp" width="140" height="100" alt="" loading="lazy" decoding="async">
+              <span>Solar panel</span>
+            </li>
+            <li>
+              <img src="./assets/portal/phone-hybrid-inverter.webp" width="140" height="100" alt="" loading="lazy" decoding="async">
+              <span>Hybrid inverter</span>
+            </li>
+            <li>
+              <img src="./assets/portal/phone-home-battery.webp" width="140" height="100" alt="" loading="lazy" decoding="async">
+              <span>Home battery</span>
+            </li>
+            <li>
+              <img src="./assets/portal/phone-smart-meter.webp" width="140" height="100" alt="" loading="lazy" decoding="async">
+              <span>Smart energy meter</span>
+            </li>
+            <li>
+              <img src="./assets/portal/phone-microinverter.webp" width="140" height="100" alt="" loading="lazy" decoding="async">
+              <span>Solar microinverter</span>
+            </li>
+            <li>
+              <img src="./assets/portal/phone-mounting-clamp.webp" width="140" height="100" alt="" loading="lazy" decoding="async">
+              <span>Solar panel mounting clamp</span>
+            </li>
+          </ul>
+        </section>
+        <section class="services" id="services" aria-labelledby="services-title">
+          <h2 id="services-title">Our solar<br>services.</h2>
+          <p class="lead">From the first roof assessment to long-term care, Aptech plans solar around your home and the way you use power.</p>
+          <ol class="service-list">
+            <li class="service-card">
+              <span class="number" aria-hidden="true">01</span>
+              <h3>Roof assessment</h3>
+              <p>We check roof space, shade and orientation to understand what solar can do for your home.</p>
+            </li>
+            <li class="service-card">
+              <span class="number" aria-hidden="true">02</span>
+              <h3>System planning</h3>
+              <p>We size panels, inverter and storage for your roof, household use and energy goals.</p>
+            </li>
+            <li class="service-card">
+              <span class="number" aria-hidden="true">03</span>
+              <h3>Solar installation</h3>
+              <p>Our team installs your system with care and checks it is ready to generate power.</p>
+            </li>
+            <li class="service-card">
+              <span class="number" aria-hidden="true">04</span>
+              <h3>Battery storage</h3>
+              <p>Store the solar power your home can use after sunset or during a power cut.</p>
+            </li>
+            <li class="service-card">
+              <span class="number" aria-hidden="true">05</span>
+              <h3>Live monitoring</h3>
+              <p>Follow your system’s output and see how much clean energy your home generates.</p>
+            </li>
+            <li class="service-card">
+              <span class="number" aria-hidden="true">06</span>
+              <h3>Lifetime support</h3>
+              <p>Get ongoing monitoring, maintenance and practical care for the years ahead.</p>
+            </li>
+          </ol>
+          <a class="text-link" href="./services.html">Explore solar services <span aria-hidden="true">↗</span></a>
+        </section>
+        <section class="contact" id="contact" aria-labelledby="contact-title">
+          <p class="kicker">Contact Aptech</p>
+          <h2 id="contact-title">Let’s talk<br>about solar.</h2>
+          <div class="conversation" role="group" aria-label="Sample site visit conversation">
+            <div class="conversation-head">
+              <img src="./assets/portal/aptech-chat-logo.svg" alt="" width="35" height="35" loading="lazy">
+              <div><strong>Aptech</strong><small>Site visits &amp; consultations</small></div>
+            </div>
+            <p class="chat-label">Example conversation</p>
+            <ol class="bubble-list">
+              <li class="bubble is-customer"><span class="visuallyhidden">Customer.</span><span>Hey! I’m interested in solar for my home.</span><small>10:30</small></li>
+              <li class="bubble"><span class="visuallyhidden">Aptech.</span><span>Hi! Happy to help. Which area are you in?</span><small>10:31</small></li>
+              <li class="bubble is-customer"><span class="visuallyhidden">Customer.</span><span>Kazhakkoottam, Trivandrum. Can I book a site visit?</span><small>10:32</small></li>
+            </ol>
+            <details class="disclosure">
+              <summary>See how a site visit is booked</summary>
+              <ol class="bubble-list" start="4">
+                <li class="bubble"><span class="visuallyhidden">Aptech.</span><span>Of course. Would Tuesday at 10:00 AM work for you?</span><small>10:33</small></li>
+                <li class="bubble is-customer"><span class="visuallyhidden">Customer.</span><span>Yes, that works. I’ll share my location.</span><small>10:33</small></li>
+                <li class="bubble"><strong>✓ Site visit booked</strong><p>Tuesday · 10:00 AM<br>Kazhakkoottam, Trivandrum</p><p>Our team will call before arriving.</p><small>Sample booking</small></li>
+              </ol>
+            </details>
+          </div>
+          <div class="contact-actions"><a class="pill-link" href="https://wa.me/918086800899?text=Hi%20Aptech%2C%20I%27d%20like%20to%20book%20a%20solar%20site%20visit." target="_blank" rel="noopener noreferrer">Connect with WhatsApp <span aria-hidden="true">↗</span></a> <a class="pill-link secondary" href="./booking.html">Book a site visit</a></div>
+        </section>
+        <section class="rooftop" id="solar-installation" aria-labelledby="rooftop-title">
+          <p class="kicker">Solar power</p>
+          <h2 id="rooftop-title">Your roof becomes a powerhouse.</h2>
+          <fieldset class="roof-preview">
+            <legend class="visuallyhidden">Rooftop installation stage</legend>
+            <div class="roof-stage">
+              <img src="./assets/portal/phone-rooftop.webp" width="960" height="640" alt="A modular home with two banks of solar panels on the roof" loading="lazy" decoding="async">
+              <div class="roof-layers" aria-hidden="true"><span class="roof-layer" style="--layer-x:0%"></span> <span class="roof-layer" style="--layer-x:25%"></span> <span class="roof-layer" style="--layer-x:50%"></span> <span class="roof-layer roof-layer--panels" style="--layer-x:75%"></span></div>
+            </div>
+            <div class="roof-steps"><label><input class="visuallyhidden" type="radio" name="phone-roof-step" value="structure"><span>Roof structure</span></label> <label><input class="visuallyhidden" type="radio" name="phone-roof-step" value="fitting"><span>Panel fitting</span></label> <label><input class="visuallyhidden" type="radio" name="phone-roof-step" value="installed" checked><span>Installed</span></label></div>
+          </fieldset>
+        </section>
       </div>
     </section>
     </main>
@@ -1120,6 +1369,6 @@
 
 <script src="./js/solar-navigation.js?v=4"></script>
 <script src="./js/site.js?v=hero-ready-1"></script>
-<script src="./js/portal-embed.js?v=mobile-scroll-2" defer></script>
+<script src="./js/portal-embed.js?v=native-phone-1" defer></script>
 </body>
 </html>
