@@ -54,6 +54,14 @@ body[data-portal-active]:not([data-portal-assembly-nav]) .solar-header {
   visibility: hidden;
 }
 
+.solar-header[data-portal-nav-hidden] {
+  visibility: hidden;
+}
+
+.solar-header[data-portal-nav-hidden] .solar-nav {
+  animation: none;
+}
+
 body[data-portal-assembly-nav] .solar-header {
   visibility: visible;
 }
