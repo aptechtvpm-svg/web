@@ -18,6 +18,8 @@
   const touchScreen = matchMedia('(hover: none), (pointer: coarse)');
   const mobile = matchMedia('(max-width: 767px), (max-width: 1024px) and (pointer: coarse)');
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  const header = document.querySelector('.solar-header');
+  const desktopNavExceptions = ['.section-hero', '.section--ai-designer'];
   const origin = location.origin;
   let animationFrame = 0;
   let contentHeight = 0;
@@ -90,8 +92,21 @@
     section.toggleAttribute('data-native-sun-scroll', nativeSunScroll);
     if (sunCue) sunCue.hidden = !nativeSunScroll || !active || afterSun === null || top >= logicalHeight * .7;
 
-    document.body.toggleAttribute('data-portal-active', active);
-    const assembly = active ? child?.getElementById('solar-installation') : null;
+    const desktop = window.aptechHomeEntry?.layout !== 'tablet' && !touchScreen.matches;
+    // Compare in the child's unscaled coordinates, including the approach
+    // before the iframe sticks and when scrolling back to the prior section.
+    const readingLine = (viewportHeight * .65 - bounds.top) / scale;
+    const hideDesktopNav = desktop && child && desktopNavExceptions.some(selector => {
+      const scene = child.querySelector(selector);
+      if (!scene) return false;
+      const { top, bottom } = scene.getBoundingClientRect();
+      const childScroll = frame.contentWindow.scrollY;
+      return readingLine >= top + childScroll && readingLine < bottom + childScroll;
+    });
+    header?.toggleAttribute('data-portal-nav-hidden', Boolean(hideDesktopNav));
+
+    document.body.toggleAttribute('data-portal-active', !desktop && active);
+    const assembly = !desktop && active ? child?.getElementById('solar-installation') : null;
     const assemblyTop = assembly && frame.contentWindow
       ? assembly.getBoundingClientRect().top + frame.contentWindow.scrollY
       : Infinity;
@@ -147,6 +162,7 @@
     window.addEventListener(eventName, () => { anchorPending = ''; }, { passive: true });
   }
   window.addEventListener('scroll', schedule, { passive: true });
+  window.addEventListener('aptech:hero-layout', schedule);
   new ResizeObserver(onResize).observe(viewport);
   window.addEventListener('resize', onResize);
   window.addEventListener('pageshow', schedule);

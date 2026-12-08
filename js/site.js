@@ -26,6 +26,7 @@ const cue = hero.querySelector('.solar-scroll-cue');
 const homeEntry = window.aptechHomeEntry;
 const mobileHero = homeEntry.phone;
 const reducedMotion = homeEntry.motion;
+const touchScreen = matchMedia('(hover: none), (pointer: coarse)');
 const loader = document.querySelector('.solar-loader[open]');
 const videoScroll = 0.88 * (220 / 320);
 const extraBrandScroll = 100 / 320;
@@ -74,7 +75,8 @@ function syncScrollVideo() {
   const isMobile = mobileHero.matches;
   const atFinishedHero = document.documentElement.hasAttribute('data-home-return') &&
     -heroTop >= Math.max(0, hero.offsetHeight - stage.offsetHeight) * .94;
-  const showNavigation = isMobile || heroBottom <= 1 || atFinishedHero;
+  const isDesktop = !isMobile && !touchScreen.matches;
+  const showNavigation = isMobile || isDesktop || heroBottom <= 1 || atFinishedHero;
   header.toggleAttribute('data-hero-nav', isMobile && heroTop >= -60);
   header.toggleAttribute('data-nav-visible', showNavigation);
   header.toggleAttribute('inert', !showNavigation);
@@ -121,6 +123,7 @@ function handleHeroMode() {
 
 window.addEventListener('scroll', scheduleScrollVideo, { passive: true });
 window.addEventListener('resize', scheduleScrollVideo);
+touchScreen.addEventListener?.('change', scheduleScrollVideo);
 window.addEventListener('pageshow', scheduleScrollVideo);
 video.addEventListener('loadedmetadata', scheduleScrollVideo);
 video.addEventListener('canplay', configureScrollVideo);
